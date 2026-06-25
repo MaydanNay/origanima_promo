@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цены | Origanima AI</title>
+  <meta name="description"
+    content="Тарифы Origanima AI - от бесплатного старта до пакета для бизнеса с AI-примеркой и white-label витриной.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pricing.css">
+  <script>
+    (function () {
+      const THEME_KEY = 'theme';
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body data-app-url="https://app.origanima.com" data-page="pricing">
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo"
+        data-logo-dark="assets/logo.svg" data-logo-light="assets/logo-black.svg">
+      <span>Origanima AI</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html" class="active">Цены</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html" class="active">Цены</a>
+    </div>
+    <div class="mobile-menu-foot">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="pricing-page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Тарифы</p>
+          <h1 class="section-title">Выбери план под свой формат</h1>
+          <p class="section-desc">
+            От первых генераций до витрины с AI-примеркой для бизнеса. Кредиты обновляются каждый месяц,
+            неиспользованные не переносятся.
+          </p>
+        </div>
+
+        <div class="billing-toggle-wrap reveal">
+          <div class="billing-toggle" id="billingToggle" role="group" aria-label="Период оплаты">
+            <button type="button" class="active" data-billing="monthly">Ежемесячно</button>
+            <button type="button" data-billing="yearly">Ежегодно</button>
+          </div>
+          <p class="billing-hint">Скидка <strong>20%</strong> при оплате за год</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="pricing-grid">
+          <article class="price-card reveal" data-plan="free">
+            <div class="price-card-head">
+              <h3>Free</h3>
+              <p>Для знакомства с платформой и первых экспериментов</p>
+            </div>
+            <div class="price-amount">
+              <div class="price-value"><span class="price-number">0</span> <span class="currency">₸</span></div>
+              <span class="price-period">навсегда бесплатно</span>
+            </div>
+            <ul class="price-features">
+              <li>50 кредитов в месяц</li>
+              <li>Генерация изображений (SD)</li>
+              <li>3 сохранённых пайплайна</li>
+              <li>Публичное портфолио</li>
+              <li>Водяной знак на экспорте</li>
+            </ul>
+            <a href="https://app.origanima.com/register" class="btn-secondary" data-app-link="/register">Начать бесплатно</a>
+          </article>
+
+          <article class="price-card featured reveal" data-plan="creator">
+            <span class="price-badge">Популярный</span>
+            <div class="price-card-head">
+              <h3>Creator</h3>
+              <p>Для креаторов, которые регулярно выпускают контент</p>
+            </div>
+            <div class="price-amount">
+              <div class="price-value" data-monthly="4990" data-yearly="3990">
+                <span class="price-number">4&nbsp;990</span> <span class="currency">₸</span>
+              </div>
+              <span class="price-period">в месяц</span>
+            </div>
+            <ul class="price-features">
+              <li>500 кредитов в месяц</li>
+              <li>Все модели изображений</li>
+              <li>20 пайплайнов Node Flow</li>
+              <li>Экспорт без водяного знака</li>
+              <li>Лента трендов и коллекции</li>
+            </ul>
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Выбрать Creator</a>
+          </article>
+
+          <article class="price-card reveal" data-plan="pro">
+            <div class="price-card-head">
+              <h3>Pro</h3>
+              <p>Для продакшена: видео, API и безлимитные ноды</p>
+            </div>
+            <div class="price-amount">
+              <div class="price-value" data-monthly="14990" data-yearly="11990">
+                <span class="price-number">14&nbsp;990</span> <span class="currency">₸</span>
+              </div>
+              <span class="price-period">в месяц</span>
+            </div>
+            <ul class="price-features">
+              <li>2 000 кредитов в месяц</li>
+              <li>Видео до 10 сек (HD)</li>
+              <li>Node Flow без ограничений</li>
+              <li>API-доступ и webhooks</li>
+              <li>Приоритетная очередь генерации</li>
+            </ul>
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Выбрать Pro</a>
+          </article>
+
+          <article class="price-card reveal" data-plan="business">
+            <div class="price-card-head">
+              <h3>Для бизнеса</h3>
+              <p>White-label витрина, AI-примерка и widget для вашего магазина</p>
+            </div>
+            <div class="price-amount">
+              <div class="price-value" data-monthly="49900" data-yearly="39900">
+                <span class="price-prefix">от</span>
+                <span class="price-number">49&nbsp;900</span>
+                <span class="currency">₸</span>
+              </div>
+              <span class="price-period">в месяц</span>
+            </div>
+            <ul class="price-features">
+              <li>10 000 кредитов в месяц</li>
+              <li>White-label витрина</li>
+              <li>AI-примерка: одежда, обувь, очки</li>
+              <li>Widget SDK для вашего сайта</li>
+              <li>До 5 брендов / витрин</li>
+              <li>Аналитика и выделенная поддержка</li>
+            </ul>
+            <a href="business.html" class="btn-primary">Подробнее</a>
+          </article>
+        </div>
+
+        <p class="pricing-note reveal">
+          1 кредит ≈ 1 генерация изображения или 2 секунды видео. Нужен кастомный объём?
+          <a href="mailto:sales@origanima.com">Напиши нам</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
+          data-logo-light="assets/logo-black.svg">
+        <span class="footer-copy">© 2026 Origanima AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="business.html">Для бизнеса</a>
+        <a href="features.html">Возможности</a>
+        <a href="pricing.html">Цены</a>
+        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

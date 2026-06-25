@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Origanima AI</title>
+  <meta name="description"
+    content="ORIGANIMA AI - платформа AI-генерации контента. Видео и изображения от лучших ИИ-инструментов. Ноды, пайплайны и B2B Try-On для брендов.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <script>
+    (function () {
+      const THEME_KEY = 'theme';
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body data-app-url="https://app.origanima.com">
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo" id="brandLogo"
+        data-logo-dark="assets/logo.svg" data-logo-light="assets/logo-black.svg">
+      <span>Origanima AI</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="index.html" class="active">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="index.html" class="active">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </div>
+    <div class="mobile-menu-foot">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-inner reveal">
+          <span class="hero-label">AI Content Platform</span>
+          <h1 class="hero-title">
+            Генерируй <span class="accent">видео</span> и <span class="accent">изображения</span> на одной платформе
+          </h1>
+          <p class="hero-subtitle">
+            Origanima AI объединяет лучшие ИИ-инструменты в визуальные пайплайны из нод.
+            Создавай контент, запускай try-on для брендов и встраивай виджет на свой сайт.
+          </p>
+          <div class="hero-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Начать бесплатно</a>
+            <a href="features.html" class="btn-secondary">Смотреть возможности</a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>Ноды</strong>
+              <span>Визуальные пайплайны</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Try-On</strong>
+              <span>Примерка для retail</span>
+            </div>
+            <div class="hero-stat">
+              <strong>Widget</strong>
+              <span>SDK для вашего сайта</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Возможности</p>
+          <h2 class="section-title">Всё для AI-контента в одном месте</h2>
+          <p class="section-desc">
+            От генерации изображений и видео до готовых B2B-витрин с AI-примеркой - платформа
+            построена вокруг нод и пайплайнов, как в основном приложении Origanima.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <path d="M14 17h7"></path>
+                <path d="M17.5 14v7"></path>
+              </svg>
+            </div>
+            <h3>Node Flow</h3>
+            <p>Выбери готовую цепочку, настрой ноды под себя и запускай — в визуальном редакторе.</p>
+            <a href="nodes.html" class="btn-secondary feature-card-more">Подробнее</a>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+              </svg>
+            </div>
+            <h3>Видео и изображения</h3>
+            <p>Генерация контента от ведущих AI-провайдеров с лентой трендов, портфолио и коллекциями креаторов.</p>
+            <a href="features.html#media" class="btn-secondary feature-card-more">Подробнее</a>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <h3>Портфолио креаторов</h3>
+            <p>Публикуй работы, собирай подписчиков и делись результатами генерации в профиле на платформе.</p>
+            <a href="features.html#portfolio" class="btn-secondary feature-card-more">Подробнее</a>
+          </article>
+
+          <article class="feature-card wide reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <h3>AI-примерка для бизнеса</h3>
+            <p>
+              White-label витрина с примеркой одежды, обуви и очков.
+              Конструктор блоков, аналитика и embeddable widget.
+            </p>
+            <a href="business.html" class="btn-secondary feature-card-more">Подробнее</a>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Widget SDK</h3>
+            <p>Встраивай try-on на любой сайт через web component - одна строка кода и ваш API-ключ.</p>
+            <a href="features.html#widget" class="btn-secondary feature-card-more">Подробнее</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pipeline-section pipeline-water-section" id="pipeline">
+      <div class="pipeline-water-bg-wrap" aria-hidden="true">
+        <img
+          class="pipeline-water-bg"
+          id="pipelineWaterBg"
+          src="assets/black.png"
+          data-pipeline-bg-dark="assets/black.png"
+          data-pipeline-bg-light="assets/white.png"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        >
+        <div class="pipeline-water-bg-corner"></div>
+      </div>
+      <canvas class="pipeline-water-veil" id="pipelineWaterVeil" aria-hidden="true"></canvas>
+      <div class="pipeline-reveal-window" id="pipelineRevealWindow">
+        <button
+          type="button"
+          class="pipeline-reveal-window__resize"
+          aria-label="Изменить размер"
+          tabindex="-1"
+        ></button>
+      </div>
+
+      <div class="container pipeline-water-content">
+        <div class="section-head pipeline-water-no-reveal reveal">
+          <p class="section-label">Node Flow</p>
+          <h2 class="section-title">Готовые цепочки — редактируй и запускай</h2>
+          <p class="section-desc">
+            Выбери шаблон из библиотеки, подкрути ноды под свой бренд и продукт —
+            платформа сама прогонит цепочку и вернёт результат.
+          </p>
+        </div>
+
+        <div class="pipeline-visual">
+          <div class="pipeline-nodes reveal">
+            <div class="pipeline-node active">
+              <span class="pipeline-node-num">1</span>
+              <div>
+                <h4>Выбери цепочку</h4>
+                <p>Готовый пайплайн из каталога — видео, изображения, примерка</p>
+              </div>
+            </div>
+            <div class="pipeline-node">
+              <span class="pipeline-node-num">2</span>
+              <div>
+                <h4>Настрой под себя</h4>
+                <p>Редактируй промпты, параметры и подключай свои продукты</p>
+              </div>
+            </div>
+            <div class="pipeline-node">
+              <span class="pipeline-node-num">3</span>
+              <div>
+                <h4>Запусти</h4>
+                <p>Один клик — цепочка отработает до финального результата</p>
+              </div>
+            </div>
+          </div>
+          <div class="pipeline-reveal-side reveal" aria-hidden="true"></div>
+        </div>
+
+        <div class="pipeline-actions reveal">
+          <a href="nodes.html" class="btn-primary">Какие ноды?</a>
+        </div>
+      </div>
+
+      <p class="pipeline-water-hint" id="pipelineWaterHint">Наведи курсор — откроется превью платформы</p>
+    </section>
+
+    <section class="section" id="business">
+      <div class="container">
+        <div class="b2b-grid">
+          <div class="b2b-section-head reveal">
+            <p class="section-label">Для бизнеса</p>
+            <h2 class="section-title">AI-примерка для вашего магазина</h2>
+            <p class="section-desc">
+              Origanima помогает fashion и retail-брендам запускать виртуальную примерку
+              одежды, обуви и очков — на своём домене или через widget.
+            </p>
+          </div>
+
+          <div class="b2b-card b2b-card-main reveal">
+            <div class="b2b-main-body">
+              <h3>White-label storefront</h3>
+              <p>Каждый клиент получает изолированную витрину на <span class="b2b-domain">app.origanima.com/s/your-brand</span> с кастомным брендингом.</p>
+              <ul class="b2b-list">
+                <li>Конструктор блоков: hero, медиа, каталог</li>
+                <li>AI Try-On прямо на карточке товара</li>
+                <li>Аналитика и управление продуктами</li>
+                <li>Embeddable widget для внешнего сайта</li>
+              </ul>
+              <a href="business.html" class="btn-primary b2b-card-action">Узнать подробнее</a>
+            </div>
+          </div>
+
+          <div class="b2b-card b2b-widget reveal" id="widget-demo">
+            <div class="widget-demo-layout">
+              <div class="widget-demo-preview" aria-label="Превью кнопки AI-примерки">
+                <div class="widget-demo-page">
+                  <div class="widget-demo-product">
+                    <div class="widget-demo-product-img"></div>
+                    <div class="widget-demo-product-line"></div>
+                    <div class="widget-demo-product-line short"></div>
+                  </div>
+                  <button type="button" class="widget-demo-fab" id="widgetDemoFab" aria-label="AI-примерочная">
+                    <span class="widget-demo-fab-icon" id="widgetDemoFabIcon" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="widget-demo-controls">
+                <p class="widget-demo-control-label">Стиль бренда</p>
+                <div class="widget-demo-colors" id="widgetDemoColors" role="listbox" aria-label="Цвет кнопки"></div>
+
+                <p class="widget-demo-control-label">Иконка</p>
+                <div class="widget-demo-icons" id="widgetDemoIcons" role="listbox" aria-label="Иконка кнопки"></div>
+              </div>
+            </div>
+
+            <p class="b2b-widget-caption">
+              <code>&lt;origanima-widget&gt;</code> — встраивай примерку на любую страницу. Цвета и иконка как в конструкторе витрины.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Готов создавать с Origanima?</h2>
+          <p>Зарегистрируйся на платформе и получи доступ к нодам, генерации контента и B2B-инструментам.</p>
+          <div class="cta-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Создать аккаунт</a>
+            <a href="https://app.origanima.com/login" class="btn-secondary" data-app-link="/login">Уже есть аккаунт</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
+          data-logo-light="assets/logo-black.svg">
+        <span class="footer-copy">© 2026 Origanima AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="business.html">Для бизнеса</a>
+        <a href="features.html">Возможности</a>
+        <a href="pricing.html">Цены</a>
+        <a href="https://app.origanima.com" data-app-link="/">Платформа</a>
+        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
+        <a href="https://app.origanima.com/register" data-app-link="/register">Регистрация</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/pipeline-reveal-window.js"></script>
+  <script src="js/pipeline-water-reveal.js"></script>
+  <script src="js/widget-demo.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

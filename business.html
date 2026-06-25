@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для бизнеса | Origanima AI</title>
+  <meta name="description"
+    content="AI-примерка для бизнеса: одежда, обувь и очки. White-label витрина, fit-score, история примерок и widget SDK от Origanima.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/business.css">
+  <script>
+    (function () {
+      const THEME_KEY = 'theme';
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body data-app-url="https://app.origanima.com" data-page="business">
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo"
+        data-logo-dark="assets/logo.svg" data-logo-light="assets/logo-black.svg">
+      <span>Origanima AI</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html" class="active">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html" class="active">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </div>
+    <div class="mobile-menu-foot">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="business-page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Для бизнеса</p>
+          <h1 class="section-title">AI-примерка для fashion и retail</h1>
+          <p class="section-desc">
+            Origanima подключает виртуальную примерку к вашему интернет-магазину: покупатель загружает фото,
+            видит товар на себе и принимает решение о покупке без поездки в шоурум.
+          </p>
+        </div>
+        <nav class="business-toc reveal" aria-label="Направления">
+          <a href="#apparel">Одежда</a>
+          <a href="#footwear">Обувь</a>
+          <a href="#eyewear">Очки</a>
+          <a href="#platform">Платформа</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="business-vertical" id="apparel">
+      <div class="container business-vertical-grid reveal">
+        <div class="business-vertical-visual">
+          <div class="business-visual-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="business-vertical-label">Fashion</span>
+          <h2>AI-примерка для одежды</h2>
+          <p class="business-vertical-lead">
+            Каталог с размерами и цветами, кнопка «Примерить» на карточке и полноценная примерочная
+            прямо в витрине бренда.
+          </p>
+          <div class="business-vertical-body">
+            <p>
+              Покупатель выбирает товар, загружает своё фото и получает реалистичный образ в выбранном
+              размере и расцветке. Система учитывает параметры SKU - длину, размер, цвет - и передаёт
+              их в AI-пайплайн Origanima.
+            </p>
+          </div>
+          <ul class="business-vertical-list">
+            <li>Примерка платьев, костюмов, верхней одежды и аксессуаров</li>
+            <li>Выбор размера и цвета перед генерацией</li>
+            <li>Fit Compare - сравнение посадки и оценка «насколько сидит»</li>
+            <li>Сохранение образов в «Мои примерки» и избранное</li>
+            <li>Каталог с фильтрами: категория, цвет, размер</li>
+            <li>White-label витрина под брендинг магазина</li>
+          </ul>
+          <a href="pricing.html" class="btn-primary">Тариф для бизнеса</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-vertical" id="footwear">
+      <div class="container business-vertical-grid reverse reveal">
+        <div class="business-vertical-visual">
+          <div class="business-visual-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="business-vertical-label">Footwear</span>
+          <h2>AI-примерка для обуви</h2>
+          <p class="business-vertical-lead">
+            Виртуальная примерочная для обувных магазинов - от кроссовок до классической пары.
+          </p>
+          <div class="business-vertical-body">
+            <p>
+              Покупатель видит, как модель смотрится на ноге в полный рост или крупным планом.
+              В админке настраиваются поля замеров стопы, а каталог поддерживает матрицу размеров
+              и импорт артикулов из Excel.
+            </p>
+          </div>
+          <ul class="business-vertical-list">
+            <li>Примерка по фото пользователя с учётом модели обуви</li>
+            <li>Размерная сетка и варианты цвета на карточке товара</li>
+            <li>Динамические поля: замеры, промпты, brand kit с логотипом</li>
+            <li>История примерок и скачивание результата</li>
+            <li>Отдельный AI-пайплайн под обувную категорию</li>
+            <li>Изолированный деплой магазина на своём сервере</li>
+          </ul>
+          <a href="pricing.html" class="btn-primary">Подключить магазин</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-vertical" id="eyewear">
+      <div class="container business-vertical-grid reveal">
+        <div class="business-vertical-visual">
+          <div class="business-visual-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="6" cy="15" r="4"></circle>
+              <circle cx="18" cy="15" r="4"></circle>
+              <path d="M10 15h4"></path>
+              <path d="M2 15h0"></path>
+              <path d="M22 15h0"></path>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <span class="business-vertical-label">Optics</span>
+          <h2>AI-примерка для очков</h2>
+          <p class="business-vertical-lead">
+            Оптические салоны и онлайн-магазины очков - примерка оправ на лице клиента за секунды.
+          </p>
+          <div class="business-vertical-body">
+            <p>
+              Клиент загружает портретное фото, выбирает оправу из каталога и видит результат
+              с корректной посадкой на лице. Администратор отмечает зоны товара на фото для
+              точной передачи в пайплайн.
+            </p>
+          </div>
+          <ul class="business-vertical-list">
+            <li>Примерка оправ: солнцезащитные, корригирующие, fashion</li>
+            <li>Разметка изображений товара в админ-панели</li>
+            <li>Каталог с фильтрами и карточками как на основной витрине</li>
+            <li>Fit-score и сравнение нескольких моделей</li>
+            <li>Widget SDK - встраивание на сайт салона</li>
+            <li>Своя БД и API, Origanima только для генерации</li>
+          </ul>
+          <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Запросить демо</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-platform" id="platform">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Платформа</p>
+          <h2 class="section-title">Что получает бизнес</h2>
+          <p class="section-desc">
+            Каждый магазин - отдельный продукт со своей базой и фронтом. Origanima обеспечивает
+            AI-ядро, пайплайны и виджет.
+          </p>
+        </div>
+        <div class="business-platform-grid">
+          <article class="business-platform-card reveal">
+            <h3>White-label витрина</h3>
+            <p>Собственный домен, логотип, цвета и блоки конструктора - hero, каталог, медиа. Покупатель не видит Origanima, только ваш бренд.</p>
+          </article>
+          <article class="business-platform-card reveal">
+            <h3>AI-пайплайн под категорию</h3>
+            <p>Отдельный Node Flow для одежды, обуви или очков. Настройка промптов, product object и brand kit в SuperAdmin.</p>
+          </article>
+          <article class="business-platform-card reveal">
+            <h3>Widget SDK</h3>
+            <p><code>&lt;origanima-widget&gt;</code> - одна строка на сайт, если не нужна полная витрина. Shadow DOM, API-ключ, кастомные цвета.</p>
+          </article>
+          <article class="business-platform-card reveal">
+            <h3>Админ-панель</h3>
+            <p>Товары, фото, разметка, настройки примерки, импорт каталога, OTP-авторизация покупателей.</p>
+          </article>
+          <article class="business-platform-card reveal">
+            <h3>Fit Score</h3>
+            <p>Оценка посадки и сравнение «до / после» - покупатель понимает, насколько товар ему подходит.</p>
+          </article>
+          <article class="business-platform-card reveal">
+            <h3>Изолированный деплой</h3>
+            <p>Docker, своя PostgreSQL, загрузки на сервере клиента. Origanima - только HTTPS к API генерации.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Запустите AI-примерку в своём магазине</h2>
+          <p>Одежда, обувь или очки - подберём пайплайн и поможем с интеграцией.</p>
+          <div class="cta-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Связаться с нами</a>
+            <a href="pricing.html" class="btn-secondary">Смотреть тарифы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
+          data-logo-light="assets/logo-black.svg">
+        <span class="footer-copy">© 2026 Origanima AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="features.html">Возможности</a>
+        <a href="business.html">Для бизнеса</a>
+        <a href="pricing.html">Цены</a>
+        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

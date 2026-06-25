@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Возможности | Origanima AI</title>
+  <meta name="description"
+    content="Подробно о возможностях Origanima AI: Node Flow, генерация видео и изображений, портфолио креаторов, B2B Try-On и Widget SDK.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/features.css">
+  <script>
+    (function () {
+      const THEME_KEY = 'theme';
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body data-app-url="https://app.origanima.com" data-page="features">
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo"
+        data-logo-dark="assets/logo.svg" data-logo-light="assets/logo-black.svg">
+      <span>Origanima AI</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="features.html" class="active">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="index.html">Главная</a>
+      <a href="features.html" class="active">Возможности</a>
+      <a href="nodes.html">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </div>
+    <div class="mobile-menu-foot">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.79" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="features-page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Возможности</p>
+          <h1 class="section-title">Платформа для AI-контента и B2B-примерки</h1>
+          <p class="section-desc">
+            Origanima объединяет генерацию изображений и видео, визуальные пайплайны из нод,
+            портфолио креаторов и инструменты для fashion-брендов - в одной экосистеме.
+          </p>
+        </div>
+        <nav class="features-toc reveal" aria-label="Разделы возможностей">
+          <a href="#node-flow">Node Flow</a>
+          <a href="#media">Видео и изображения</a>
+          <a href="#portfolio">Портфолио</a>
+          <a href="business.html">AI-примерка</a>
+          <a href="#widget">Widget SDK</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="feature-detail" id="node-flow">
+      <div class="container feature-detail-grid reveal">
+        <div class="feature-detail-side">
+          <div class="feature-detail-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 17h7"></path>
+              <path d="M17.5 14v7"></path>
+            </svg>
+          </div>
+          <h2>Node Flow</h2>
+          <p class="feature-detail-lead">Визуальный редактор пайплайнов - собирай цепочки генерации без кода.</p>
+        </div>
+        <div class="feature-detail-body">
+          <p>
+            <strong>Node Flow</strong> - ядро платформы. Вместо разрозненных скриптов и таблиц ты
+            соединяешь ноды на холсте: промпт, продукт, API-ключ, генератор - и получаешь
+            воспроизводимый процесс, который можно сохранить, переиспользовать и расшарить.
+          </p>
+          <p>
+            Каждая нода отвечает за свой шаг: входные данные, трансформация, вызов модели,
+            постобработка. Связи между нодами задают порядок выполнения - платформа сама прогоняет
+            цепочку и возвращает результат на выходе.
+          </p>
+          <ul class="feature-detail-list">
+            <li>Ноды Prompt, Product, Key-Value, Image Gen</li>
+            <li>Сохранение и версионирование пайплайнов</li>
+            <li>Публичный запуск для гостей (guest run)</li>
+            <li>Переиспользование блоков между проектами</li>
+            <li>Интеграция с основным приложением Origanima</li>
+            <li>Canvas-редактор в стиле основной платформы</li>
+          </ul>
+          <div class="feature-detail-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Попробовать Node Flow</a>
+            <a href="nodes.html" class="btn-secondary">Все ноды и примеры</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-detail" id="media">
+      <div class="container feature-detail-grid reveal">
+        <div class="feature-detail-side">
+          <div class="feature-detail-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2"></rect>
+            </svg>
+          </div>
+          <h2>Видео и изображения</h2>
+          <p class="feature-detail-lead">Генерация контента от ведущих AI-провайдеров в одной ленте.</p>
+        </div>
+        <div class="feature-detail-body">
+          <p>
+            Origanima агрегирует лучшие модели для изображений и видео. Не нужно переключаться
+            между сервисами - выбирай провайдера, задавай промпт и получай результат прямо
+            на платформе с единой историей и галереей.
+          </p>
+          <p>
+            Лента <strong>трендов</strong> показывает популярный контент сообщества. Разделы
+            «Видео» и «Изображения» с фильтрами по тегам помогают быстро найти референсы
+            и вдохновение для своих генераций.
+          </p>
+          <ul class="feature-detail-list">
+            <li>Генерация изображений (SD, HD, разные стили)</li>
+            <li>Генерация видео до 10 сек на тарифе Pro</li>
+            <li>Лента трендов и теги (Weekly, Reach, Tutorial…)</li>
+            <li>Модальные окна просмотра с промптом и автором</li>
+            <li>Экспорт и шaring в портфолио</li>
+            <li>Кредитная система - прозрачный расход</li>
+          </ul>
+          <div class="feature-detail-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Начать генерировать</a>
+            <a href="pricing.html" class="btn-secondary">Смотреть тарифы</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-detail" id="portfolio">
+      <div class="container feature-detail-grid reveal">
+        <div class="feature-detail-side">
+          <div class="feature-detail-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <h2>Портфолио креаторов</h2>
+          <p class="feature-detail-lead">Публичный профиль, коллекции работ и аудитория на платформе.</p>
+        </div>
+        <div class="feature-detail-body">
+          <p>
+            Каждый пользователь получает страницу <strong>origanima.com/username</strong> -
+            портфолио с лучшими генерациями. Публикуй работы, собирай подписчиков и показывай
+            клиентам, что умеешь делать с AI.
+          </p>
+          <p>
+            Раздел креаторов на главной платформы помогает находить авторов по стилю и тематике.
+            Watermark снимается на платных тарифах - экспортируй контент для коммерческих проектов.
+          </p>
+          <ul class="feature-detail-list">
+            <li>Публичный профиль с аватаром и bio</li>
+            <li>Сетка работ: видео и изображения</li>
+            <li>Страница креаторов и подборки</li>
+            <li>Уведомления о активности</li>
+            <li>Настройки приватности и темы</li>
+            <li>Интеграция с соцсетями (Instagram, TikTok…)</li>
+          </ul>
+          <div class="feature-detail-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Создать портфолио</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-detail" id="b2b">
+      <div class="container feature-detail-grid reveal">
+        <div class="feature-detail-side">
+          <div class="feature-detail-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <h2>AI-примерка для бизнеса</h2>
+          <p class="feature-detail-lead">White-label витрина с виртуальной примеркой для fashion и retail.</p>
+        </div>
+        <div class="feature-detail-body">
+          <p>
+            Бренды получают изолированную витрину на <strong>origanima.com/your-brand</strong>
+            с кастомным логотипом, цветами и блоками. Каталог товаров, hero-секции, медиа -
+            всё собирается в визуальном конструкторе без разработки с нуля.
+          </p>
+          <p>
+            <strong>AI Try-On</strong> встроен в карточку товара: покупатель загружает фото,
+            видит примерку в реальном времени, сравнивает fit-score и сохраняет историю примерок.
+            Решение уже работает в магазинах одежды, обуви и оптики.
+          </p>
+          <ul class="feature-detail-list">
+            <li>Конструктор блоков: hero, media, products, features</li>
+            <li>AI-примерка на карточке товара</li>
+            <li>Fit Compare и правила скоринга</li>
+            <li>Админ-панель: товары, изображения, метки</li>
+            <li>Аналитика визитов и конверсий</li>
+            <li>Изолированная БД и деплой под бренд</li>
+          </ul>
+          <div class="feature-detail-actions">
+            <a href="business.html" class="btn-primary">Подробнее о примерке</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-detail" id="widget">
+      <div class="container feature-detail-grid reveal">
+        <div class="feature-detail-side">
+          <div class="feature-detail-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h2>Widget SDK</h2>
+          <p class="feature-detail-lead">Web component для встраивания try-on на любой сайт.</p>
+        </div>
+        <div class="feature-detail-body">
+          <p>
+            Не нужно переносить весь магазин на Origanima - встрой примерку на свой домен
+            через <strong>&lt;origanima-widget&gt;</strong>. Shadow DOM изолирует стили,
+            SDK работает на vanilla JS без зависимостей от вашего фреймворка.
+          </p>
+          <p>
+            Передай public API key и product article - виджет сам инициализирует сессию,
+            покажет загрузку фото, прогонит пайплайн и вернёт результат. Брендинг
+            (цвета, радиус, фон) настраивается через атрибуты или конфиг.
+          </p>
+          <ul class="feature-detail-list">
+            <li>Web Component + Shadow DOM</li>
+            <li>Один тег и скрипт SDK</li>
+            <li>Кастомизация primary color и border-radius</li>
+            <li>Zero-trust: сессия через backend</li>
+            <li>Preview mode для тестирования</li>
+            <li>CDN-деплой storefront-spa</li>
+          </ul>
+          <div class="feature-detail-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Получить API-ключ</a>
+            <a href="pricing.html" class="btn-secondary">Тариф для бизнеса</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Готов попробовать?</h2>
+          <p>Зарегистрируйся бесплатно или выбери тариф под свои задачи - от креатора до B2B-бренда.</p>
+          <div class="cta-actions">
+            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Создать аккаунт</a>
+            <a href="pricing.html" class="btn-secondary">Смотреть цены</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
+          data-logo-light="assets/logo-black.svg">
+        <span class="footer-copy">© 2026 Origanima AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="business.html">Для бизнеса</a>
+        <a href="features.html">Возможности</a>
+        <a href="pricing.html">Цены</a>
+        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

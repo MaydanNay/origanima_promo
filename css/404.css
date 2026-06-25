@@ -1,0 +1,125 @@
+/* 404 page */
+
+.error-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  overflow: hidden;
+}
+
+.error-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+    linear-gradient(color-mix(in srgb, var(--border-color) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--border-color) 35%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 100%);
+  pointer-events: none;
+}
+
+.error-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 460px);
+  padding: 44px 36px 40px;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+}
+
+.error-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 32px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.error-brand img {
+  width: 36px;
+  height: 36px;
+}
+
+.error-code-wrap {
+  margin-bottom: 20px;
+}
+
+.error-code {
+  font-size: clamp(64px, 16vw, 96px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--text);
+}
+
+.error-code-accent {
+  color: var(--accent);
+}
+
+.error-code-bar {
+  width: 56px;
+  height: 4px;
+  margin: 16px auto 0;
+  border-radius: 2px;
+  background: var(--chip-bg);
+}
+
+.error-title {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.error-desc {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 28px;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.error-top {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+}
+
+html[data-theme="light"] .error-card,
+:root[data-theme="light"] .error-card {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow);
+}
+
+html[data-theme="light"] .error-desc,
+:root[data-theme="light"] .error-desc {
+  color: #555555;
+}
+
+html[data-theme="light"] .error-code,
+:root[data-theme="light"] .error-code {
+  color: #111111;
+}
+
+html[data-theme="light"] .error-code-accent,
+:root[data-theme="light"] .error-code-accent {
+  color: #6b8a00;
+}

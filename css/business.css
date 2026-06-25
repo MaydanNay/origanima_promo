@@ -1,0 +1,202 @@
+/* Business / AI Try-On page */
+
+.business-page-hero {
+  padding: calc(var(--section-pad) - 20px) 0 32px;
+}
+
+.business-page-hero .section-head {
+  max-width: 720px;
+}
+
+.business-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.business-toc a {
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.business-toc a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.business-vertical {
+  padding: var(--section-pad) 0;
+  scroll-margin-top: 88px;
+}
+
+.business-vertical:nth-child(even) {
+  background: color-mix(in srgb, var(--card-bg) 50%, var(--bg));
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.business-vertical-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.business-vertical-grid.reverse {
+  direction: rtl;
+}
+
+.business-vertical-grid.reverse > * {
+  direction: ltr;
+}
+
+.business-vertical-visual {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background:
+    radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    var(--card-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.business-visual-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--bg-active);
+  border: 1px solid var(--border-active);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.business-vertical-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.business-vertical h2 {
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.business-vertical-lead {
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+
+.business-vertical-body p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.business-vertical-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 20px 0 24px;
+}
+
+.business-vertical-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.business-vertical-list li::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.business-platform {
+  padding: var(--section-pad) 0;
+}
+
+.business-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.business-platform-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+}
+
+.business-platform-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.business-platform-card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .business-vertical-grid,
+  .business-vertical-grid.reverse {
+    grid-template-columns: 1fr;
+    direction: ltr;
+  }
+
+  .business-platform-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+html[data-theme="light"] .business-toc a,
+:root[data-theme="light"] .business-toc a {
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="light"] .business-vertical:nth-child(even),
+:root[data-theme="light"] .business-vertical:nth-child(even) {
+  background: var(--bg-muted);
+}
+
+html[data-theme="light"] .business-platform-card,
+:root[data-theme="light"] .business-platform-card {
+  box-shadow: var(--shadow-sm);
+}
+
+html[data-theme="light"] .business-vertical-label,
+:root[data-theme="light"] .business-vertical-label {
+  color: var(--accent-text);
+}

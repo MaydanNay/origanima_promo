@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node Flow | Origanima AI</title>
+  <meta name="description"
+    content="Node Flow в Origanima AI: визуальные ноды Prompt, Product, Import, Image и другие. Собирай пайплайны как конструктор - от генерации до AI-примерки.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/nodes.css">
+  <script>
+    (function () {
+      const THEME_KEY = 'theme';
+      const saved = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+</head>
+
+<body data-app-url="https://app.origanima.com" data-page="nodes">
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo"
+        data-logo-dark="assets/logo.svg" data-logo-light="assets/logo-black.svg">
+      <span>Origanima AI</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html" class="active">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </nav>
+
+    <div class="header-right">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-links">
+      <a href="index.html">Главная</a>
+      <a href="features.html">Возможности</a>
+      <a href="nodes.html" class="active">Ноды</a>
+      <a href="business.html">Для бизнеса</a>
+      <a href="pricing.html">Цены</a>
+    </div>
+    <div class="mobile-menu-foot">
+      <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
+        <div class="theme-slider-track">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+          </svg>
+          <div class="theme-slider-thumb">
+            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+            </svg>
+            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </div>
+      </button>
+      <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="nodes-page-hero">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">Node Flow</p>
+          <h1 class="section-title">Собирай пайплайны из нод - как конструктор</h1>
+          <p class="section-desc">
+            Перетаскивай блоки на холст, соединяй их цветными проводами и запускай генерацию в один клик.
+            Можно собрать что угодно: картинку по референсу, контент с брендингом или AI-примерку для магазина.
+          </p>
+        </div>
+        <nav class="nodes-toc reveal" aria-label="Разделы">
+          <a href="#catalog">Каталог нод</a>
+          <a href="#connections">Связи</a>
+          <a href="#examples">Примеры</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="nodes-section" id="catalog">
+      <div class="container">
+        <div class="nodes-section-head reveal">
+          <h2>Какие ноды есть</h2>
+          <p>
+            Каждая нода - отдельный шаг процесса. Комбинируй их как угодно: от простой связки
+            «промпт + картинка» до сложных цепочек с товаром, брендом и публикацией для widget.
+          </p>
+        </div>
+
+        <div class="nodes-catalog">
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-green"></span> Текст</span>
+            <h3>Prompt</h3>
+            <p>Текстовое описание сцены - стиль, освещение, детали. Основа для любой генерации.</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-green"></span> Текст</span>
+            <h3>Key-Value</h3>
+            <p>Структурированный контекст: пары «ключ : значение» (product: платье, style: editorial).</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-mixed"></span> Текст + фото</span>
+            <h3>Product</h3>
+            <p>Данные товара из каталога: фото, размер, артикул, обмеры. В widget подставляется автоматически.</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-blue"></span> Файлы</span>
+            <h3>Import</h3>
+            <p>Загрузка своих фото и референсов. Подключай к Image для image-to-image и inpaint.</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-red"></span> Бренд</span>
+            <h3>Brand Kit</h3>
+            <p>Палитра, логотип и фирменный стиль. Подключай к Image для цветов и лого в кадре.</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-blue"></span> Подготовка</span>
+            <h3>Формат</h3>
+            <p>Подгонка пропорций (16:9, 9:16…) и маска для дорисовки краёв перед генерацией.</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-teal"></span> Генерация</span>
+            <h3>Image</h3>
+            <p>Центральная нода: собирает промпт, референсы, модель и настройки - и запускает AI.</p>
+          </article>
+
+          <article class="node-type-card reveal">
+            <span class="node-type-tag"><span class="dot dot-green"></span> Публикация</span>
+            <h3>Public</h3>
+            <p>Точка выхода пайплайна. От неё widget магазина и внешний API берут готовый результат.</p>
+          </article>
+
+          <article class="node-type-card soon reveal">
+            <span class="node-type-tag"><span class="dot dot-teal"></span> Скоро</span>
+            <h3>Video</h3>
+            <p>Генерация видео по промпту и референсам - в разработке, появится в следующих обновлениях.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nodes-section" id="connections">
+      <div class="container">
+        <div class="nodes-section-head reveal">
+          <h2>Как работают связи</h2>
+          <p>
+            Порты на нодах цветные - соединять можно только одинаковые цвета.
+            Платформа сама прогоняет цепочку сверху вниз и передаёт данные между блоками.
+          </p>
+        </div>
+
+        <div class="handles-grid reveal">
+          <div class="handle-card">
+            <div class="dot dot-green"></div>
+            <h4>Зелёный</h4>
+            <p>Промпты и текст - Prompt, Key-Value, Product</p>
+          </div>
+          <div class="handle-card">
+            <div class="dot dot-blue"></div>
+            <h4>Синий</h4>
+            <p>Загруженные файлы - Import, фото товара</p>
+          </div>
+          <div class="handle-card">
+            <div class="dot dot-teal"></div>
+            <h4>Бирюзовый</h4>
+            <p>Результаты AI - выход Image, цепочки edit</p>
+          </div>
+          <div class="handle-card">
+            <div class="dot dot-red"></div>
+            <h4>Красный</h4>
+            <p>Брендинг - палитра и стиль из Brand Kit</p>
+          </div>
+        </div>
+
+        <p class="handles-note reveal">
+          Нода <strong>Image</strong> принимает до четырёх входов одновременно: текст (зелёный), референс (синий),
+          предыдущий результат (бирюзовый) и стиль бренда (красный). Нажимаешь «Run» - платформа
+          склеивает промпты, выбирает референс по приоритету и отправляет запрос в выбранную модель
+          (Imagen, GPT Image, Flux и др.).
+        </p>
+      </div>
+    </section>
+
+    <section class="nodes-section" id="examples">
+      <div class="container">
+        <div class="nodes-section-head reveal">
+          <h2>Примеры пайплайнов</h2>
+          <p>
+            Готовые схемы, с которых удобно начать. Сохраняй, клонируй и меняй под свою задачу -
+            ограничений по комбинациям нет.
+          </p>
+        </div>
+
+        <div class="examples-grid">
+          <article class="example-card reveal">
+            <h3>Картинка по референсу</h3>
+            <p>Загрузи фото, опиши стиль - получи новую версию на его основе.</p>
+            <div class="example-chain">
+              <span class="example-node">Import</span>
+              <span class="example-arrow">→</span>
+              <span class="example-node highlight">Image</span>
+              <span class="example-arrow">←</span>
+              <span class="example-node">Prompt</span>
+            </div>
+            <ul class="example-steps">
+              <li>Import отдаёт фото в синий вход Image</li>
+              <li>Prompt задаёт стиль и детали в зелёный вход</li>
+              <li>Выбираешь модель и strength - жмёшь Run</li>
+            </ul>
+          </article>
+
+          <article class="example-card reveal">
+            <h3>AI-примерка для магазина</h3>
+            <p>Цепочка для widget: покупатель выбирает товар - получает примерку.</p>
+            <div class="example-chain">
+              <span class="example-node">Product</span>
+              <span class="example-arrow">+</span>
+              <span class="example-node">Prompt</span>
+              <span class="example-arrow">→</span>
+              <span class="example-node highlight">Image</span>
+              <span class="example-arrow">→</span>
+              <span class="example-node">Public</span>
+            </div>
+            <ul class="example-steps">
+              <li>Product подставляет SKU, размер и фото из каталога</li>
+              <li>Image генерирует примерку на клиента</li>
+              <li>Public - точка, откуда widget забирает результат</li>
+            </ul>
+          </article>
+
+          <article class="example-card reveal">
+            <h3>Контент с брендингом</h3>
+            <p>Креативы в фирменных цветах с логотипом бренда.</p>
+            <div class="example-chain">
+              <span class="example-node">Brand Kit</span>
+              <span class="example-arrow">+</span>
+              <span class="example-node">Prompt</span>
+              <span class="example-arrow">→</span>
+              <span class="example-node highlight">Image</span>
+            </div>
+            <ul class="example-steps">
+              <li>Brand Kit передаёт палитру и лого</li>
+              <li>Prompt описывает сцену и формат</li>
+              <li>Image собирает всё и генерирует кадр</li>
+            </ul>
+          </article>
+
+          <article class="example-card reveal">
+            <h3>Подгонка под формат</h3>
+            <p>Расширь картинку до 16:9 или 9:16 с inpaint по краям.</p>
+            <div class="example-chain">
+              <span class="example-node">Import</span>
+              <span class="example-arrow">→</span>
+              <span class="example-node">Формат</span>
+              <span class="example-arrow">→</span>
+              <span class="example-node highlight">Image</span>
+              <span class="example-arrow">←</span>
+              <span class="example-node">Prompt</span>
+            </div>
+            <ul class="example-steps">
+              <li>Формат готовит пропорции и маску дорисовки</li>
+              <li>Image использует маску для inpaint</li>
+              <li>Идеально для stories, баннеров и обложек</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="nodes-cta">
+      <div class="container reveal">
+        <h2>Готов собрать свой пайплайн?</h2>
+        <p>Открой Node Flow в приложении - перетащи первую ноду и соедини с Image.</p>
+        <div class="nodes-cta-actions">
+          <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Открыть Node Flow</a>
+          <a href="pricing.html" class="btn-secondary">Тарифы и лимиты</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
+          data-logo-light="assets/logo-black.svg">
+        <span class="footer-copy">© 2026 Origanima AI</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Главная</a>
+        <a href="nodes.html">Ноды</a>
+        <a href="business.html">Для бизнеса</a>
+        <a href="features.html">Возможности</a>
+        <a href="pricing.html">Цены</a>
+        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
