@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/sdk-integration.css">
   <script>
     (function () {
       const THEME_KEY = 'theme';
@@ -24,11 +25,12 @@
 <body data-app-url="https://app.origanima.com">
   <header class="site-header">
     <a href="index.html" class="brand">
-      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo" id="brandLogo"
-        data-logo-dark="assets/logo.svg" data-logo-light="assets/logo-black.svg">
+      <img src="assets/logo.svg" alt="Origanima AI" class="brand-logo" id="brandLogo" data-logo-dark="assets/logo.svg"
+        data-logo-light="assets/logo-black.svg">
       <span>Origanima AI</span>
     </a>
 
+    <!-- Floating pill nav -->
     <nav class="top-nav" aria-label="Навигация">
       <a href="index.html" class="active">Главная</a>
       <a href="features.html">Возможности</a>
@@ -38,14 +40,14 @@
     </nav>
 
     <div class="header-right">
-      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему" style="display:none">
         <div class="theme-slider-track">
-          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -95,12 +97,12 @@
     <div class="mobile-menu-foot">
       <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
         <div class="theme-slider-track">
-          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -136,285 +138,994 @@
   </div>
 
   <main>
-    <section class="hero">
-      <div class="hero-grid" aria-hidden="true"></div>
+    <!-- Sticky wrapper gives scroll-space for the shrink animation -->
+    <div class="hero-scroll-wrap">
+    <section class="hero hero-collage">
+
+      <!-- Left: 3 cards, diagonal scatter (large → medium → small, moving right+down) -->
+      <figure class="hcard hcard-char hcard--tilt-r" aria-hidden="true">
+        <span class="hcard-label">Character Concept</span>
+        <img src="assets/gen_435b3e96-4dfb-4027-a4ea-b3dc22c7b58d.png" alt="">
+      </figure>
+      <figure class="hcard hcard-banner hcard--tilt-r" aria-hidden="true">
+        <span class="hcard-label">Video AI</span>
+        <img src="assets/cover_1e6cacbb-071d-45e8-8f44-47632d47ab56.png" alt="">
+      </figure>
+      <figure class="hcard hcard-portrait hcard--tilt-r" aria-hidden="true">
+        <span class="hcard-label">Video AI</span>
+        <img src="assets/upload_5e996bdc-f974-48f0-b406-d6e110244536.jpg" alt="">
+      </figure>
+
+      <!-- Right: 2 cards, tall top + large bottom-right -->
+      <figure class="hcard hcard-fashion hcard--tilt-l" aria-hidden="true">
+        <span class="hcard-label">Fashion Design</span>
+        <img src="assets/gen_ab224f4c-0db8-44f3-9cb5-6418ed5883f7.png" alt="">
+      </figure>
+      <figure class="hcard hcard-product hcard--tilt-l" aria-hidden="true">
+        <span class="hcard-label">Product Visuals</span>
+        <img src="assets/cover_f3b8ff68-5b70-4593-8179-f8108923a0a6.png" alt="">
+      </figure>
+
+      <!-- Central content - always clear, above vignette -->
+      <div class="hero-center">
+        <h1 class="hero-title-collage">
+          <span class="htc-label">Десятки готовых AI-шаблонов</span>
+          <span class="htc-en">Бизнесы уже растут<br>с&nbsp;нашими шаблонами</span>
+          <span class="htc-sub">Примерка, видео-ролики, карточки маркетплейсов, дизайны, манга, боты - выбирай готовый шаблон и запускай за часы.</span>
+        </h1>
+        <div class="hero-actions">
+          <a href="https://t.me/origanima" class="btn-primary btn-tg" target="_blank" rel="noopener">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21.8 2.15a1.2 1.2 0 0 0-1.23-.17L2.38 9.12a1.2 1.2 0 0 0 .07 2.24l4.3 1.43 2.03 6.16a1.2 1.2 0 0 0 2.02.47l2.6-2.6 4.84 3.56a1.2 1.2 0 0 0 1.88-.72L23.98 3.4a1.2 1.2 0 0 0-.18-1.25zm-9.1 11.9-1.4 1.4-.7-2.13 6.3-6.02-4.2 6.75zm-3.5-.72-2.9-.97 13.3-5.5-10.4 6.47zm7.6 5.4-3.9-2.87 5.1-8.2-1.2 11.07z" fill="currentColor"/>
+            </svg>
+            Написать в Telegram
+          </a>
+          <a href="features.html" class="btn-secondary">Смотреть каталог ↓</a>
+        </div>
+        <div class="hero-social-proof">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" stroke="#d6ff3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="16 7 22 7 22 13" stroke="#d6ff3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="hsp-stats"><span class="hsp-pos">+12% продаж</span> · <span class="hsp-neg">−10% возвратов</span></span>
+          <span class="hsp-divider" aria-hidden="true"></span>
+          <span class="hsp-brand">Actual Optic</span>
+        </div>
+      </div>
+    </section>
+    </div><!-- /.hero-scroll-wrap -->
+
+    <!-- ══ Sticky pin wrap: choose stays pinned while ZR slides over it ══ -->
+    <div class="choose-pin">
+
+    <!-- ══ Choose Your Template Section ════════════════════════ -->
+    <section class="choose-section">
       <div class="container">
-        <div class="hero-inner reveal">
-          <span class="hero-label">AI Content Platform</span>
-          <h1 class="hero-title">
-            Генерируй <span class="accent">видео</span> и <span class="accent">изображения</span> на одной платформе
-          </h1>
-          <p class="hero-subtitle">
-            Origanima AI объединяет лучшие ИИ-инструменты в визуальные пайплайны из нод.
-            Создавай контент, запускай try-on для брендов и встраивай виджет на свой сайт.
-          </p>
-          <div class="hero-actions">
-            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Начать бесплатно</a>
-            <a href="features.html" class="btn-secondary">Смотреть возможности</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hero-stat">
-              <strong>Ноды</strong>
-              <span>Визуальные пайплайны</span>
-            </div>
-            <div class="hero-stat">
-              <strong>Try-On</strong>
-              <span>Примерка для retail</span>
-            </div>
-            <div class="hero-stat">
-              <strong>Widget</strong>
-              <span>SDK для вашего сайта</span>
-            </div>
+
+        <!-- White panel: header + grid -->
+        <div class="choose-panel">
+
+        <!-- Header row -->
+        <div class="choose-header">
+          <h2 class="choose-title">Выбери свой</h2>
+          <div class="choose-filters" role="tablist">
+            <button class="choose-filter is-active" data-filter="all">Все</button>
+            <button class="choose-filter" data-filter="retail">Ритейл</button>
+            <button class="choose-filter" data-filter="marketing">Маркетинг</button>
+            <button class="choose-filter" data-filter="content">Контент</button>
           </div>
         </div>
+
+        <!-- All cards in one wrapping row — JS assigns cc--left by position -->
+        <div class="choose-row">
+
+          <div class="choose-card" data-cat="retail">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Примерка<br>одежды</span>
+                <img class="cc-img cc-img--mirror-left" src="assets/components/примерка одежды.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Примерка → на свой сайт</p>
+                <p class="cce-desc">LaScarpa настроили и встроили на сайт за день</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="retail">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Примерка<br>обуви</span>
+                <img class="cc-img" src="assets/components/примерка обуви.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Примерка → на свой сайт</p>
+                <p class="cce-desc">LaScarpa настроили и встроили на сайт за день</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="retail">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Примерка<br>очков</span>
+                <img class="cc-img" src="assets/components/примерка очков.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Примерка → на свой сайт</p>
+                <p class="cce-desc">LaScarpa настроили и встроили на сайт за день</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="retail">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Карточки<br>маркетплейсов</span>
+                <img class="cc-img cc-img--sm" src="assets/components/карточка товара.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Карточки → на Kaspi</p>
+                <p class="cce-desc">фото товара → готовые карточки под маркетплейс за минуты</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="content">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Видео для<br>TikTok&nbsp;/ Reels</span>
+                <img class="cc-img cc-img--sm" src="assets/components/создание видео.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Видео-шаблон → в Reels</p>
+                <p class="cce-desc">бренд загружает товар — получает 10 роликов разных форматов</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="marketing">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Карусели для<br>соцсетей</span>
+                <img class="cc-img" src="assets/components/карусель для соцсетей.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Карусель → в ленту</p>
+                <p class="cce-desc">загружаешь продукты — получаешь готовые слайды</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="marketing">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Дизайны<br>и&nbsp;Постеры</span>
+                <img class="cc-img" src="assets/components/постеры и дизайны.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Постер → за минуты</p>
+                <p class="cce-desc">брендинг + AI = готовые макеты для печати и digital</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="content">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Telegram&#8209;Боты</span>
+                <img class="cc-img" src="assets/components/телеграм боты.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Бот → в Telegram</p>
+                <p class="cce-desc">настрой раз — бот генерирует контент для клиентов 24/7</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="content">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">AI&#8209;Аниме&nbsp;/<br>Манга</span>
+                <img class="cc-img" src="assets/components/манга.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Манга → обложка оживает</p>
+                <p class="cce-desc">издательство анимирует обложку — читатели делятся в сторис</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="content">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">2D&nbsp;–&nbsp;3D<br>Объекты</span>
+                <img class="cc-img" src="assets/components/3д.png" alt="">
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">2D → 3D сцена</p>
+                <p class="cce-desc">фото продукта превращается в объёмную 3D-визуализацию</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card" data-cat="content">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title">Оживление<br>Обложек</span>
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Обложка → живая</p>
+                <p class="cce-desc">статичный дизайн становится cinemagraph-анимацией</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="choose-card choose-card--cta" data-cat="all">
+            <div class="cc-wrap">
+              <div class="cc-base-inner">
+                <span class="cc-title cc-title--cta">Свой<br>Пейплан</span>
+                <span class="cc-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="cc-right">
+                <p class="cce-head">Свой сценарий</p>
+                <p class="cce-desc">опишите задачу — соберём пайплайн под вас</p>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /.choose-row -->
+        </div><!-- /.choose-panel -->
       </div>
     </section>
 
-    <section class="section" id="features">
+    <!-- ══ Zoom-Reveal Section ══════════════════════════════════
+         First 100vh: dark panel rises from viewport bottom (no text)
+         Then 260vh: cluster-scale text animation               -->
+    <div class="zr-wrap" id="zrWrap">
+      <!-- 100vh rise-space: gives the panel time to slide up from below -->
+      <!-- <div class="zr-space"></div> -->
+      <div class="zr-sticky">
+
+        <!-- Vector.svg decorative sparkles — always visible -->
+        <img class="zr-deco zr-deco--tr" src="assets/components/Vector.svg" alt="" aria-hidden="true">
+        <img class="zr-deco zr-deco--bl" src="assets/components/Vector.svg" alt="" aria-hidden="true">
+
+        <!-- One block in normal flow: eyebrow on top, reveal below
+             JS positions the block so eyebrow is vertically centred at p=0
+             and pulls the reveal up via negative margin-top on scroll       -->
+        <div class="zr-block" id="zrBlock">
+
+          <!-- "НЕ АБСТРАКЦИЯ" — font-size auto-filled to 97% vw; scales via JS -->
+          <p class="zr-eyebrow" id="zrEyebrow">НЕ АБСТРАКЦИЯ</p>
+
+          <!-- Reveal: slides up directly below the shrinking eyebrow -->
+          <div class="zr-reveal" id="zrReveal">
+
+            <!-- НАСТОЯЩИЙ (green) -->
+            <div class="zr-nastoy-row">
+              <span class="zr-hl zr-hl--green">НАСТОЯЩИЙ</span>
+            </div>
+
+            <p class="zr-hl">РЕДАКТОР</p>
+            <p class="zr-hl">НОД</p>
+
+          </div><!-- /.zr-reveal -->
+        </div><!-- /.zr-block -->
+
+      </div><!-- /.zr-sticky -->
+    </div><!-- /.zr-wrap -->
+
+    </div><!-- /.choose-pin -->
+
+    <!-- ══ Nodes + Portfolio pin ═══════════════════════════════ -->
+    <div class="nodes-pin">
+
+    <!-- ══ Node Graph Section ═══════════════════════════════════ -->
+    <section class="zr-nodes-section">
+      <div class="zr-nodes" id="zrNodes" aria-hidden="true">
+        <div class="zrn-gi">
+
+          <!-- SVG connection lines — viewBox 1100×380 -->
+          <svg class="zrn-svg" viewBox="0 0 1100 380" preserveAspectRatio="none">
+            <!-- Промт → Генерация -->
+            <path class="zrn-line" d="M 195,95 C 245,95 245,118 290,118"/>
+            <!-- Изображение → Генерация -->
+            <path class="zrn-line" d="M 195,328 C 245,328 245,178 290,178"/>
+            <!-- Brand Kit → Генерация (bottom) -->
+            <path class="zrn-line" d="M 402,278 C 402,260 402,246 402,232"/>
+            <!-- Генерация → Import -->
+            <path class="zrn-line" d="M 515,130 C 570,130 570,198 625,198"/>
+            <!-- Dots -->
+            <circle class="zrn-dot" cx="195" cy="95"  r="5.5"/>
+            <circle class="zrn-dot" cx="290" cy="118" r="5.5"/>
+            <circle class="zrn-dot" cx="195" cy="328" r="5.5"/>
+            <circle class="zrn-dot" cx="290" cy="178" r="5.5"/>
+            <circle class="zrn-dot" cx="402" cy="278" r="5.5"/>
+            <circle class="zrn-dot" cx="402" cy="232" r="5.5"/>
+            <circle class="zrn-dot" cx="515" cy="130" r="5.5"/>
+            <circle class="zrn-dot" cx="625" cy="198" r="5.5"/>
+          </svg>
+
+          <!-- Промт -->
+          <div class="zrn-wrap" style="left:0;top:30px;">
+            <p class="zrn-lbl">Промт</p>
+            <div class="zrn-node zrn-prompt" style="width:193px;">
+              <p class="zrn-ptext">Опишите задачу или&nbsp;@ для ссылки на другую ноду</p>
+            </div>
+          </div>
+
+          <!-- Генерация -->
+          <div class="zrn-wrap" style="left:290px;top:0;">
+            <p class="zrn-lbl"><strong>ГЕНЕРАЦИЯ</strong>&nbsp;&nbsp;IMAGE</p>
+            <div class="zrn-node zrn-gennode" style="width:225px;height:212px;">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L4.5 13H12L11 22l8.5-11H12L13 2z" fill="#c8ff00"/>
+              </svg>
+              <p class="zrn-gen-lbl">READY FOR GENERATION</p>
+            </div>
+          </div>
+
+          <!-- Изображение -->
+          <div class="zrn-wrap" style="left:0;top:270px;">
+            <p class="zrn-lbl">Изображение</p>
+            <div class="zrn-node zrn-prompt" style="width:193px;min-height:80px;">
+              <div class="zrn-imgup">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><rect x="3" y="15" width="18" height="6" rx="2"/></svg>
+                <span>Загрузить файл</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Kit -->
+          <div class="zrn-wrap" style="left:290px;top:258px;">
+            <p class="zrn-lbl">Brand Kit</p>
+            <div class="zrn-node zrn-brandnode" style="width:225px;height:88px;">
+              <div class="zrn-swatches">
+                <span class="zrn-sw" style="background:#9A5555;" title="#9A5555"></span>
+                <span class="zrn-sw" style="background:#455945;" title="#455945"></span>
+                <span class="zrn-sw" style="background:#3a5f8a;" title="#3a5f8a"></span>
+                <span class="zrn-sw" style="background:#d4a853;" title="#d4a853"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Import (output) -->
+          <div class="zrn-wrap" style="left:625px;top:48px;">
+            <p class="zrn-lbl">Import</p>
+            <div class="zrn-node zrn-outnode" style="width:475px;height:280px;">
+              <span class="zrn-expand">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M10 2h4v4M14 2 9 7M6 14H2v-4M2 14l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+        </div><!-- /.zrn-gi -->
+      </div><!-- /.zr-nodes -->
+    </section><!-- /.zr-nodes-section -->
+    <!-- ══ Portfolio Section ════════════════════════════════════ -->
+    <section class="porto-section">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">Возможности</p>
-          <h2 class="section-title">Всё для AI-контента в одном месте</h2>
-          <p class="section-desc">
-            От генерации изображений и видео до готовых B2B-витрин с AI-примеркой - платформа
-            построена вокруг нод и пайплайнов, как в основном приложении Origanima.
-          </p>
-        </div>
+        <div class="porto-card">
+          <p class="porto-eyebrow">ПОРТФОЛИО — КЛИКАБЕЛЬНЫЕ КЕЙСЫ</p>
+          <div class="porto-grid">
 
-        <div class="features-grid">
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <path d="M14 17h7"></path>
-                <path d="M17.5 14v7"></path>
-              </svg>
-            </div>
-            <h3>Node Flow</h3>
-            <p>Выбери готовую цепочку, настрой ноды под себя и запускай — в визуальном редакторе.</p>
-            <a href="nodes.html" class="btn-secondary feature-card-more">Подробнее</a>
-          </article>
+            <a class="porto-case porto-case--featured" href="#">
+              <span class="porto-name">Actual Optic</span>
+              <span class="porto-sub">оптика</span>
+              <span class="porto-stat">+12% продаж · −10% возвратов</span>
+              <span class="porto-link">открыть сайт ↗</span>
+            </a>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                <rect x="1" y="5" width="15" height="14" rx="2"></rect>
-              </svg>
-            </div>
-            <h3>Видео и изображения</h3>
-            <p>Генерация контента от ведущих AI-провайдеров с лентой трендов, портфолио и коллекциями креаторов.</p>
-            <a href="features.html#media" class="btn-secondary feature-card-more">Подробнее</a>
-          </article>
+            <a class="porto-case" href="#">
+              <span class="porto-name">LaScarpa</span>
+              <span class="porto-sub">обувь</span>
+              <span class="porto-link">открыть ↗</span>
+            </a>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-            <h3>Портфолио креаторов</h3>
-            <p>Публикуй работы, собирай подписчиков и делись результатами генерации в профиле на платформе.</p>
-            <a href="features.html#portfolio" class="btn-secondary feature-card-more">Подробнее</a>
-          </article>
+            <a class="porto-case" href="#">
+              <span class="porto-name">Amani Brand</span>
+              <span class="porto-sub">одежда</span>
+              <span class="porto-link">открыть ↗</span>
+            </a>
 
-          <article class="feature-card wide reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-              </svg>
-            </div>
-            <h3>AI-примерка для бизнеса</h3>
-            <p>
-              White-label витрина с примеркой одежды, обуви и очков.
-              Конструктор блоков, аналитика и embeddable widget.
-            </p>
-            <a href="business.html" class="btn-secondary feature-card-more">Подробнее</a>
-          </article>
+            <a class="porto-case" href="#">
+              <span class="porto-name">Safi Boutique</span>
+              <span class="porto-sub">одежда</span>
+              <span class="porto-link">открыть ↗</span>
+            </a>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </div>
-            <h3>Widget SDK</h3>
-            <p>Встраивай try-on на любой сайт через web component - одна строка кода и ваш API-ключ.</p>
-            <a href="features.html#widget" class="btn-secondary feature-card-more">Подробнее</a>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section pipeline-section pipeline-water-section" id="pipeline">
-      <div class="pipeline-water-bg-wrap" aria-hidden="true">
-        <img
-          class="pipeline-water-bg"
-          id="pipelineWaterBg"
-          src="assets/black.png"
-          data-pipeline-bg-dark="assets/black.png"
-          data-pipeline-bg-light="assets/white.png"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        >
-        <div class="pipeline-water-bg-corner"></div>
-      </div>
-      <canvas class="pipeline-water-veil" id="pipelineWaterVeil" aria-hidden="true"></canvas>
-      <div class="pipeline-reveal-window" id="pipelineRevealWindow">
-        <button
-          type="button"
-          class="pipeline-reveal-window__resize"
-          aria-label="Изменить размер"
-          tabindex="-1"
-        ></button>
-      </div>
+    </div><!-- /.nodes-pin -->
 
-      <div class="container pipeline-water-content">
-        <div class="section-head pipeline-water-no-reveal reveal">
-          <p class="section-label">Node Flow</p>
-          <h2 class="section-title">Готовые цепочки — редактируй и запускай</h2>
-          <p class="section-desc">
-            Выбери шаблон из библиотеки, подкрути ноды под свой бренд и продукт —
-            платформа сама прогонит цепочку и вернёт результат.
-          </p>
-        </div>
+    <!-- ══ Призыв / CTA — zoom-reveal + vertical split ══════════ -->
+    <div class="priziv-wrap" id="prizivWrap">
+      <div class="priziv-sticky" id="prizivSticky">
 
-        <div class="pipeline-visual">
-          <div class="pipeline-nodes reveal">
-            <div class="pipeline-node active">
-              <span class="pipeline-node-num">1</span>
-              <div>
-                <h4>Выбери цепочку</h4>
-                <p>Готовый пайплайн из каталога — видео, изображения, примерка</p>
+        <!-- BACKDROP: pricing cards revealed when panes split -->
+        <div class="priziv-backdrop">
+          <div class="pc-wrap">
+            <p class="pc-eyebrow">ТАРИФЫ</p>
+            <div class="pc-row">
+
+              <div class="pc-card pc-card--1">
+                <p class="pc-name">Free</p>
+                <p class="pc-price">0 <span class="pc-cur">₸</span></p>
+                <p class="pc-period">навсегда</p>
+                <ul class="pc-list"><li>5 генераций / мес</li><li>2 шаблона</li><li>Базовые ноды</li></ul>
+                <a href="#" class="pc-cta">Начать</a>
               </div>
-            </div>
-            <div class="pipeline-node">
-              <span class="pipeline-node-num">2</span>
-              <div>
-                <h4>Настрой под себя</h4>
-                <p>Редактируй промпты, параметры и подключай свои продукты</p>
+
+              <div class="pc-card pc-card--2">
+                <p class="pc-name">Creator</p>
+                <p class="pc-price">4 990 <span class="pc-cur">₸</span></p>
+                <p class="pc-period">в месяц</p>
+                <ul class="pc-list"><li>200 генераций / мес</li><li>Все шаблоны</li><li>Brand Kit × 3</li></ul>
+                <a href="#" class="pc-cta">Попробовать</a>
               </div>
-            </div>
-            <div class="pipeline-node">
-              <span class="pipeline-node-num">3</span>
-              <div>
-                <h4>Запусти</h4>
-                <p>Один клик — цепочка отработает до финального результата</p>
+
+              <div class="pc-card pc-card--3">
+                <p class="pc-name">Pro</p>
+                <p class="pc-price">14 990 <span class="pc-cur">₸</span></p>
+                <p class="pc-period">в месяц</p>
+                <ul class="pc-list"><li>1 000 генераций / мес</li><li>API доступ</li><li>Brand Kit ∞</li></ul>
+                <a href="#" class="pc-cta">Выбрать Pro</a>
               </div>
+
+              <div class="pc-card pc-card--4">
+                <p class="pc-name">Бизнес</p>
+                <p class="pc-price">49 900+ <span class="pc-cur">₸</span></p>
+                <p class="pc-period">в месяц</p>
+                <ul class="pc-list"><li>Безлимит генераций</li><li>Белый лейбл</li><li>Менеджер + SLA</li></ul>
+                <a href="#" class="pc-cta">Написать нам</a>
+              </div>
+
             </div>
           </div>
-          <div class="pipeline-reveal-side reveal" aria-hidden="true"></div>
         </div>
 
-        <div class="pipeline-actions reveal">
-          <a href="nodes.html" class="btn-primary">Какие ноды?</a>
+        <!-- LEFT pane: clips left half, flies LEFT on split -->
+        <div class="priziv-pane priziv-pane--l" id="prizivPaneL">
+          <div class="priziv-block" id="prizivBlock">
+            <p class="priziv-eye" id="prizivEye">ХОЧЕШЬ</p>
+            <div class="priziv-reveal" id="prizivReveal">
+              <p class="priziv-eye priziv-eye--sub">ТАК ЖЕ?</p>
+              <a href="https://t.me/origanima" class="priziv-btn" target="_blank" rel="noopener">Написать в Telegram</a>
+            </div>
+          </div>
         </div>
+
+        <!-- RIGHT pane: clips right half, flies RIGHT on split -->
+        <div class="priziv-pane priziv-pane--r" id="prizivPaneR">
+          <div class="priziv-block priziv-block--r" id="prizivBlockR">
+            <p class="priziv-eye">ХОЧЕШЬ</p>
+            <div class="priziv-reveal" id="prizivRevealR">
+              <p class="priziv-eye priziv-eye--sub">ТАК ЖЕ?</p>
+              <a href="https://t.me/origanima" class="priziv-btn" target="_blank" rel="noopener">Написать в Telegram</a>
+            </div>
+          </div>
+        </div>
+
       </div>
+    </div>
 
-      <p class="pipeline-water-hint" id="pipelineWaterHint">Наведи курсор — откроется превью платформы</p>
-    </section>
-
-    <section class="section" id="business">
+    <!-- ══ FAQ Section ═══════════════════════════════════════════ -->
+    <section class="faq-section">
       <div class="container">
-        <div class="b2b-grid">
-          <div class="b2b-section-head reveal">
-            <p class="section-label">Для бизнеса</p>
-            <h2 class="section-title">AI-примерка для вашего магазина</h2>
-            <p class="section-desc">
-              Origanima помогает fashion и retail-брендам запускать виртуальную примерку
-              одежды, обуви и очков — на своём домене или через widget.
-            </p>
+        <div class="faq-inner">
+
+          <!-- Left: big title -->
+          <div class="faq-heading">
+            <h2 class="faq-title">Вопросы?<br>Ответы.</h2>
           </div>
 
-          <div class="b2b-card b2b-card-main reveal">
-            <div class="b2b-main-body">
-              <h3>White-label storefront</h3>
-              <p>Каждый клиент получает изолированную витрину на <span class="b2b-domain">app.origanima.com/s/your-brand</span> с кастомным брендингом.</p>
-              <ul class="b2b-list">
-                <li>Конструктор блоков: hero, медиа, каталог</li>
-                <li>AI Try-On прямо на карточке товара</li>
-                <li>Аналитика и управление продуктами</li>
-                <li>Embeddable widget для внешнего сайта</li>
-              </ul>
-              <a href="business.html" class="btn-primary b2b-card-action">Узнать подробнее</a>
-            </div>
-          </div>
+          <!-- Right: accordion -->
+          <div class="faq-list">
 
-          <div class="b2b-card b2b-widget reveal" id="widget-demo">
-            <div class="widget-demo-layout">
-              <div class="widget-demo-preview" aria-label="Превью кнопки AI-примерки">
-                <div class="widget-demo-page">
-                  <div class="widget-demo-product">
-                    <div class="widget-demo-product-img"></div>
-                    <div class="widget-demo-product-line"></div>
-                    <div class="widget-demo-product-line short"></div>
-                  </div>
-                  <button type="button" class="widget-demo-fab" id="widgetDemoFab" aria-label="AI-примерочная">
-                    <span class="widget-demo-fab-icon" id="widgetDemoFabIcon" aria-hidden="true"></span>
-                  </button>
-                </div>
-              </div>
+            <details class="faq-item">
+              <summary class="faq-q">Нужны ли нам разработчики?</summary>
+              <p class="faq-a">Нет. Все шаблоны настраиваются без кода — через визуальный редактор нод. Для API-интеграции достаточно одного разработчика на несколько часов.</p>
+            </details>
 
-              <div class="widget-demo-controls">
-                <p class="widget-demo-control-label">Стиль бренда</p>
-                <div class="widget-demo-colors" id="widgetDemoColors" role="listbox" aria-label="Цвет кнопки"></div>
+            <details class="faq-item">
+              <summary class="faq-q">Сколько времени занимает подключение?</summary>
+              <p class="faq-a">Стандартный шаблон — от нескольких часов. Кастомный пайплайн под конкретную нишу — 1–3 рабочих дня.</p>
+            </details>
 
-                <p class="widget-demo-control-label">Иконка</p>
-                <div class="widget-demo-icons" id="widgetDemoIcons" role="listbox" aria-label="Иконка кнопки"></div>
-              </div>
-            </div>
+            <details class="faq-item">
+              <summary class="faq-q">Можно встроить в существующий сайт?</summary>
+              <p class="faq-a">Да. Origanima предоставляет виджет и REST API. Встраивается на любую платформу: Tilda, Shopify, Bitrix, кастомный фронтенд.</p>
+            </details>
 
-            <p class="b2b-widget-caption">
-              <code>&lt;origanima-widget&gt;</code> — встраивай примерку на любую страницу. Цвета и иконка как в конструкторе витрины.
-            </p>
+            <details class="faq-item">
+              <summary class="faq-q">Что входит в API-доступ?</summary>
+              <p class="faq-a">Полный доступ к запуску нод, управлению шаблонами, загрузке медиа и получению результатов через webhooks.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">Есть ли шаблоны под мою нишу?</summary>
+              <p class="faq-a">Напишите нам в Telegram — подберём готовый шаблон или соберём под вашу задачу за 1–2 дня.</p>
+            </details>
+
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section cta-section">
-      <div class="container">
-        <div class="cta-box reveal">
-          <h2>Готов создавать с Origanima?</h2>
-          <p>Зарегистрируйся на платформе и получи доступ к нодам, генерации контента и B2B-инструментам.</p>
-          <div class="cta-actions">
-            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Создать аккаунт</a>
-            <a href="https://app.origanima.com/login" class="btn-secondary" data-app-link="/login">Уже есть аккаунт</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
-          data-logo-light="assets/logo-black.svg">
-        <span class="footer-copy">© 2026 Origanima AI</span>
+  <!-- ══ Big Green Footer Card ══════════════════════════════════ -->
+  <footer class="site-footer--green">
+    <div class="ftg-card">
+
+      <!-- Scrolling background words -->
+      <div class="ftg-words" aria-hidden="true">
+        <div class="ftg-wr ftg-wr--fwd">
+          <div class="ftg-wr-inner"><span>СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="ftg-wr ftg-wr--rev">
+          <div class="ftg-wr-inner"><span>С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="ftg-wr ftg-wr--fwd">
+          <div class="ftg-wr-inner"><span>РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;</span></div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="business.html">Для бизнеса</a>
-        <a href="features.html">Возможности</a>
-        <a href="pricing.html">Цены</a>
-        <a href="https://app.origanima.com" data-app-link="/">Платформа</a>
-        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
-        <a href="https://app.origanima.com/register" data-app-link="/register">Регистрация</a>
+
+      <!-- Diagonal ticker strips -->
+            <div class="ftg-strips" aria-hidden="true">
+        <div class="ftg-strip ftg-strip--a">
+          <div class="ftg-strip-track"><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span></div>
+        </div>
+        <div class="ftg-strip ftg-strip--b ftg-strip--rev">
+          <div class="ftg-strip-track"><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span></div>
+        </div>
       </div>
+
+    </div>
+
+    <!-- Minimal bar below card -->
+    <div class="ftg-bar">
+      <span class="ftg-bar-copy">© 2026 Origanima AI</span>
+
+      <div class="ftg-socials">
+        <a href="https://instagram.com/origanima" class="ftg-soc" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/origanima" class="ftg-soc" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://youtube.com/@origanima" class="ftg-soc" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://wa.me/origanima" class="ftg-soc" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://x.com/origanima" class="ftg-soc" target="_blank" rel="noopener">X</a>
+      </div>
+
+      <span class="ftg-bar-links">
+        <a href="mailto:origanima@gmail.com">origanima@gmail.com</a>
+        <a href="#">Политика</a>
+      </span>
     </div>
   </footer>
 
   <script src="js/pipeline-reveal-window.js"></script>
   <script src="js/pipeline-water-reveal.js"></script>
   <script src="js/widget-demo.js"></script>
+  <script src="js/sdk-integration.js"></script>
   <script src="js/main.js"></script>
+  <script>
+    /* ── Choose-section: sync widths + directions ────────────── */
+    function syncCards() {
+      const row = document.querySelector('.choose-row');
+      if (!row) return;
+      const rowRect = row.getBoundingClientRect();
+      const rowMid  = rowRect.left + rowRect.width / 2;
+
+      row.querySelectorAll('.choose-card:not(.is-hidden)').forEach(card => {
+        card.style.setProperty('--w', card.offsetWidth + 'px');
+        const r = card.getBoundingClientRect();
+        card.classList.toggle('cc--left', r.left + r.width / 2 > rowMid);
+      });
+    }
+
+    /* ── Animate visible cards with staggered entrance ────────── */
+    function animateCards(cards) {
+      cards.forEach((card, i) => {
+        card.classList.remove('is-visible');
+        card.style.setProperty('--i', i);
+      });
+      /* flush removal, then trigger in next frame so animation restarts */
+      requestAnimationFrame(() => {
+        cards.forEach(card => card.classList.add('is-visible'));
+      });
+    }
+
+    /* ── Initial entrance via IntersectionObserver ───────────── */
+    (function () {
+      const row = document.querySelector('.choose-row');
+      if (!row) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const visible = [...row.querySelectorAll('.choose-card:not(.is-hidden)')];
+            syncCards();
+            animateCards(visible);
+            observer.unobserve(row);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      observer.observe(row);
+    })();
+
+    window.addEventListener('resize', syncCards);
+
+    /* ── Choose-section filter ───────────────────────── */
+    (function () {
+      const filters = document.querySelectorAll('.choose-filter');
+      const cards   = document.querySelectorAll('.choose-card[data-cat]');
+      filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const f = btn.dataset.filter;
+          cards.forEach(card => {
+            const hide = f !== 'all' && card.dataset.cat !== f && card.dataset.cat !== 'all';
+            card.classList.toggle('is-hidden', hide);
+          });
+          /* sync positions then re-animate newly visible cards */
+          requestAnimationFrame(() => {
+            syncCards();
+            const visible = [...document.querySelectorAll('.choose-card:not(.is-hidden)')];
+            animateCards(visible);
+          });
+        });
+      });
+    })();
+
+    /* ── Hero pin + exit animation ───────────────────────────── */
+    (function () {
+      const wrap   = document.querySelector('.hero-scroll-wrap');
+      const hero   = document.querySelector('.hero.hero-collage');
+      const center = hero && hero.querySelector('.hero-center');
+      const hcards = hero ? [...hero.querySelectorAll('.hcard')] : [];
+      if (!wrap || !hero) return;
+
+      /* ── Helpers ─────────────────────────────────────────────── */
+      const clamp  = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+      const range  = (p, a, b)   => clamp((p-a)/(b-a), 0, 1);
+      /* smooth step: used for hero scale / text / overall fade */
+      const smooth = t => t * t * (3 - 2*t);
+      /* easeOut cubic: card launch — quick burst then glides away */
+      const easeOut = t => 1 - Math.pow(1-t, 3);
+
+      /* ── Build card data immediately (direction + stagger) ─────
+         baseTx is null until each card's entrance animation ends,
+         captured via animationend — so the first scroll never has
+         a missing base transform and never jumps.              ── */
+      const hr0  = hero.getBoundingClientRect();
+      const hcx0 = hr0.left + hr0.width  / 2;
+      const hcy0 = hr0.top  + hr0.height / 2;
+
+      const cardData = hcards.map((card, i) => {
+        const r  = card.getBoundingClientRect();
+        const cx = r.left + r.width  / 2;
+        const cy = r.top  + r.height / 2;
+        const dx = cx - hcx0, dy = cy - hcy0;
+        const len = Math.sqrt(dx*dx + dy*dy) || 1;
+        const nx = dx/len, ny = dy/len;
+        const sign = (i % 2 === 0 ? 1 : -1);
+        const px = -ny * sign * 0.25;  /* arc: lateral drift */
+        const py =  nx * sign * 0.25;
+        const stagger = i * 0.05;
+        const item = { el: card, nx, ny, px, py, stagger, baseTx: null };
+
+        /* Capture baseTx exactly when this card's entrance anim ends */
+        card.addEventListener('animationend', () => {
+          item.baseTx = getComputedStyle(card).transform;
+        }, { once: true });
+
+        return item;
+      });
+
+      /* Fallback: capture any still-null baseTx after 3s */
+      setTimeout(() => {
+        cardData.forEach(item => {
+          if (!item.baseTx) item.baseTx = getComputedStyle(item.el).transform;
+        });
+      }, 3000);
+
+      window.addEventListener('resize', () => {
+        const hr = hero.getBoundingClientRect();
+        const hcx = hr.left + hr.width / 2;
+        const hcy = hr.top + hr.height / 2;
+        cardData.forEach(item => {
+          const r  = item.el.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const cy = r.top  + r.height / 2;
+          const dx = cx - hcx, dy = cy - hcy;
+          const len = Math.sqrt(dx*dx + dy*dy) || 1;
+          item.nx = dx/len; item.ny = dy/len;
+        });
+      });
+
+      /* ── Main render loop ───────────────────────────────────── */
+      /*
+        p = scrollY / vh  (one full viewport height)
+        p=0 → hero at rest
+        p=1 → scrollY=100vh, choose-section exactly at viewport top
+        No plateau: when scrolling back from choose-section, p decreases
+        immediately and the animation reverses smoothly with no jump.
+      */
+      let ticking = false;
+
+      function updateHero() {
+        const vh = window.innerHeight;
+        const p  = clamp(window.scrollY / vh, 0, 1);
+
+        /* 1. Hero container shrinks + corners round (p 0 → 0.7) */
+        const pS = smooth(range(p, 0, 0.70));
+        hero.style.transform    = `scale(${1 - pS * 0.16})`;
+        hero.style.borderRadius = `${pS * 24}px`;
+
+        /* 2. Cards fly out with stagger + arc (smoothstep — zero-derivative start) */
+        const vw = window.innerWidth;
+        cardData.forEach(({ el, nx, ny, px, py, stagger, baseTx }) => {
+          const localP = range(p, stagger, 0.65 + stagger * 0.5);
+
+          if (localP <= 0) {
+            /* Not flying yet — restore CSS transform completely.
+               transition:transform is removed so this is instant, no snap. */
+            el.style.transform = '';
+            el.style.opacity   = '';
+            return;
+          }
+
+          /* smoothstep: zero derivative at both ends → buttery launch */
+          const eased = smooth(localP);
+          const dist  = eased * vw * 0.88;
+          const tx    = (nx + px * eased) * dist;
+          const ty    = (ny + py * eased) * dist;
+          const rot   = nx * eased * 12;
+          const op    = clamp(1 - eased * 2.0, 0, 1);
+
+          /* prepend fly-translate to the card's original CSS transform */
+          const base = (baseTx && baseTx !== 'none') ? baseTx : '';
+          el.style.transform = `translate(${tx}px,${ty}px) rotate(${rot}deg) ${base}`;
+          el.style.opacity   = String(op);
+        });
+
+        /* 3. Center text lifts & fades (p 0.1 → 0.55) */
+        if (center) {
+          const pT = smooth(range(p, 0.10, 0.55));
+          center.style.opacity   = String(clamp(1 - pT * 1.6, 0, 1));
+          center.style.transform = `translateY(${-pT * 28}px)`;
+        }
+
+        /* 4. Whole hero fades (p 0.55 → 1) */
+        hero.style.opacity = String(clamp(1 - smooth(range(p, 0.55, 1)), 0, 1));
+
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) { requestAnimationFrame(updateHero); ticking = true; }
+      }, { passive: true });
+
+      updateHero();
+    })();
+
+    /* ═══════════════════════════════════════════════════════════════
+       ZOOM-REVEAL — cluster scale approach
+       The whole block (eyebrow + reveal) is rendered at natural size.
+       JS scales the block up (bigScale) so the eyebrow fills 97% vw.
+       НАСТОЯЩИЙ/РЕДАКТОР/НОД are transparent (opacity 0) at p=0.
+       On scroll: block scales from bigScale → 1 while reveal fades in.
+       Result at p=1: screenshot 2 layout, centred in viewport.
+    ═══════════════════════════════════════════════════════════════ */
+    (function () {
+      var wrap   = document.getElementById('zrWrap');
+      var block  = document.getElementById('zrBlock');
+      var eye    = document.getElementById('zrEyebrow');
+      var reveal = document.getElementById('zrReveal');
+      if (!wrap || !block || !eye) return;
+
+      function cl(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+      function ease(t)       { return t < .5 ? 2*t*t : -1+(4-2*t)*t; }
+      function lerp(a, b, t) { return a + (b-a)*t; }
+
+      var bigScale = 3;  /* overwritten in fit() */
+
+      /* Deco sparkle images — animated on scroll */
+      var decoTR = document.querySelector('.zr-deco--tr');
+      var decoBL = document.querySelector('.zr-deco--bl');
+
+      /* Calculate scale so eyebrow (at its CSS font-size) fills 97% vw */
+      function fit() {
+        block.style.transform = 'none';
+        block.style.top = '0px';
+        var natural = eye.scrollWidth;
+        if (natural > 0) {
+          bigScale = Math.max(1.5, (window.innerWidth * 0.97) / natural);
+        }
+        draw();
+      }
+
+      function draw() {
+        var rect  = wrap.getBoundingClientRect();
+        var vh    = window.innerHeight;
+        var extra = wrap.offsetHeight - vh;
+        if (extra <= 0) return;
+
+        /* Text visible immediately at p=0 (no rise offset) */
+        var p  = cl(-rect.top / extra, 0, 1);
+        var t  = ease(cl(p / 0.9, 0, 1));
+        var sc = lerp(bigScale, 1, t);
+
+        var eyeH = eye.offsetHeight;
+        var revH = reveal ? reveal.offsetHeight : 0;
+        var top  = lerp(
+          vh/2 - eyeH * bigScale / 2,
+          vh/2 - (eyeH + revH) / 2,
+          t
+        );
+
+        block.style.top       = top + 'px';
+        block.style.transform = 'scale(' + sc + ')';
+
+        if (reveal) {
+          reveal.style.opacity = cl((t - 0.02) / 0.78, 0, 1);
+        }
+
+        /* ── Sparkle decos: start very large, shrink + rotate on scroll ── */
+        if (decoTR) {
+          decoTR.style.transform =
+            'scale(' + lerp(5.5, 0.9, t) + ') rotate(' + lerp(25, -8, t) + 'deg)';
+        }
+        if (decoBL) {
+          decoBL.style.transform =
+            'scale(' + lerp(7.0, 1.0, t) + ') rotate(' + lerp(-20, 30, t) + 'deg)';
+        }
+
+        ztick = false;
+      }
+
+      var ztick = false;
+      window.addEventListener('scroll', function () {
+        if (!ztick) { ztick = true; requestAnimationFrame(draw); }
+      }, { passive: true });
+
+      fit();
+      window.addEventListener('resize', fit, { passive: true });
+      /* Re-fit after web fonts load so scrollWidth is accurate */
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fit);
+      }
+    })();
+
+    /* ── Призыв: zoom-reveal (phase 1) + vertical split L/R (phase 2) ─ */
+    (function () {
+      var wrap    = document.getElementById('prizivWrap');
+      var paneL   = document.getElementById('prizivPaneL');
+      var paneR   = document.getElementById('prizivPaneR');
+      var blockL  = document.getElementById('prizivBlock');
+      var blockR  = document.getElementById('prizivBlockR');
+      var eye     = document.getElementById('prizivEye');
+      var reveal  = document.getElementById('prizivReveal');
+      var revealR = document.getElementById('prizivRevealR');
+      if (!wrap || !paneL || !blockL || !eye) return;
+
+      function cl(v,lo,hi){ return v<lo?lo:v>hi?hi:v; }
+      function ease(t)    { return t<.5?2*t*t:-1+(4-2*t)*t; }
+      function lerp(a,b,t){ return a+(b-a)*t; }
+
+      var bigScale = 3;
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+
+      function fit() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        /* reset so scrollWidth is natural */
+        blockL.style.transform = 'none';
+        blockL.style.top = '0px';
+        var natural = eye.scrollWidth;
+        if (natural > 0) {
+          bigScale = Math.max(1.5, (vw * 0.97) / natural);
+        }
+        draw();
+      }
+
+      function draw() {
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        var rect  = wrap.getBoundingClientRect();
+        var extra = wrap.offsetHeight - vh;
+        if (extra <= 0) return;
+
+        var p = cl(-rect.top / extra, 0, 1);
+
+        /* ── Phase 1: zoom-reveal (p 0 → 0.58) ── */
+        var p1   = cl(p / 0.58, 0, 1);
+        var t    = ease(cl(p1 / 0.9, 0, 1));
+        var sc   = lerp(bigScale, 1, t);
+        var eyeH = eye.offsetHeight;
+        var revH = reveal ? reveal.offsetHeight : 0;
+
+        /* blockTop: vertical center of the whole text cluster */
+        var blockTop = lerp(
+          vh / 2 - eyeH * bigScale / 2,
+          vh / 2 - (eyeH + revH) / 2,
+          t
+        );
+        var revOp = cl((t - 0.02) / 0.78, 0, 1);
+
+        /* Both blocks identical vertical position */
+        blockL.style.top       = blockTop + 'px';
+        blockL.style.transform = 'scale(' + sc + ')';
+        blockR.style.top       = blockTop + 'px';
+        blockR.style.transform = 'scale(' + sc + ')';
+
+        if (reveal)  reveal.style.opacity  = revOp;
+        if (revealR) revealR.style.opacity = revOp;
+
+        /* ── Phase 2: vertical split (p 0.58 → 1.0) ── */
+        var p2      = cl((p - 0.58) / 0.42, 0, 1);
+        var splitT  = ease(p2);
+        /* fly far enough to fully leave the screen */
+        var splitDX = splitT * vw * 0.65;
+
+        paneL.style.transform = 'translateX(' + (-splitDX) + 'px)';
+        paneR.style.transform = 'translateX(' + ( splitDX) + 'px)';
+
+        ptick = false;
+      }
+
+      var ptick = false;
+      window.addEventListener('scroll', function () {
+        if (!ptick) { ptick = true; requestAnimationFrame(draw); }
+      }, { passive: true });
+
+      fit();
+      window.addEventListener('resize', fit, { passive: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    })();
+
+    /* ── Node graph entrance (IntersectionObserver) ─────────── */
+    (function () {
+      var el = document.getElementById('zrNodes');
+      if (!el) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            el.classList.add('is-visible');
+            io.disconnect();
+          }
+        });
+      }, { threshold: 0.15 });
+      io.observe(el);
+    })();
+
+    /* ── Portfolio + Призыв slide-in (IntersectionObserver) ─── */
+    (function () {
+      function reveal(selector, cls, threshold) {
+        var el = document.querySelector(selector);
+        if (!el) return;
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              el.classList.add(cls);
+              io.disconnect();
+            }
+          });
+        }, { threshold: threshold || 0.08 });
+        io.observe(el);
+      }
+      reveal('.porto-section',  'porto-revealed',  0.08);
+      reveal('.priziv-section', 'priziv-revealed', 0.08);
+    })();
+  </script>
 </body>
 
 </html>
