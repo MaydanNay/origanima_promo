@@ -10,7 +10,12 @@
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header-glass.css">
   <link rel="stylesheet" href="css/business.css">
+  <link rel="stylesheet" href="css/subpages-theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <script>
     (function () {
       const THEME_KEY = 'theme';
@@ -48,27 +53,11 @@
           <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
           <div class="theme-slider-thumb">
             <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
             </svg>
             <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -94,54 +83,20 @@
       <a href="pricing.html">Цены</a>
     </div>
     <div class="mobile-menu-foot">
-      <button type="button" class="theme-toggle-btn" id="themeToggleMobile" aria-label="Переключить тему">
-        <div class="theme-slider-track">
-          <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="theme-icon-sun track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <div class="theme-slider-thumb">
-            <svg class="theme-icon-sun thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-            </svg>
-            <svg class="theme-icon-moon thumb-icon" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </div>
-        </div>
-      </button>
       <a href="https://app.origanima.com/login" class="btn-login" data-app-link="/login">Войти</a>
     </div>
   </div>
 
   <main>
     <section class="business-page-hero">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">Для бизнеса</p>
-          <h1 class="section-title">AI-примерка для fashion и retail</h1>
-          <p class="section-desc">
-            Origanima подключает виртуальную примерку к вашему интернет-магазину: покупатель загружает фото,
-            видит товар на себе и принимает решение о покупке без поездки в шоурум.
-          </p>
-        </div>
-        <nav class="business-toc reveal" aria-label="Направления">
+      <div class="bp-hero-inner">
+        <p class="bp-label">Для бизнеса</p>
+        <h1 class="bp-title">AI-примерка для<br><em>fashion и retail</em></h1>
+        <p class="bp-desc">
+          Origanima подключает виртуальную примерку к вашему интернет-магазину: покупатель загружает фото,
+          видит товар на себе и принимает решение о покупке без поездки в шоурум.
+        </p>
+        <nav class="business-toc" aria-label="Направления">
           <a href="#apparel">Одежда</a>
           <a href="#footwear">Обувь</a>
           <a href="#eyewear">Очки</a>
@@ -151,7 +106,7 @@
     </section>
 
     <section class="business-vertical" id="apparel">
-      <div class="container business-vertical-grid reveal-left">
+      <div class="business-vertical-panel reveal-left">
         <div class="business-vertical-visual">
           <div class="business-visual-icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -161,7 +116,8 @@
             </svg>
           </div>
         </div>
-        <div>
+        <div class="business-vertical-content">
+          <p class="business-vertical-num">01</p>
           <span class="business-vertical-label">Fashion</span>
           <h2>AI-примерка для одежды</h2>
           <p class="business-vertical-lead">
@@ -171,14 +127,14 @@
           <div class="business-vertical-body">
             <p>
               Покупатель выбирает товар, загружает своё фото и получает реалистичный образ в выбранном
-              размере и расцветке. Система учитывает параметры SKU - длину, размер, цвет - и передаёт
+              размере и расцветке. Система учитывает параметры SKU — длину, размер, цвет — и передаёт
               их в AI-пайплайн Origanima.
             </p>
           </div>
           <ul class="business-vertical-list">
             <li>Примерка платьев, костюмов, верхней одежды и аксессуаров</li>
             <li>Выбор размера и цвета перед генерацией</li>
-            <li>Fit Compare - сравнение посадки и оценка «насколько сидит»</li>
+            <li>Fit Compare — сравнение посадки и оценка «насколько сидит»</li>
             <li>Сохранение образов в «Мои примерки» и избранное</li>
             <li>Каталог с фильтрами: категория, цвет, размер</li>
             <li>White-label витрина под брендинг магазина</li>
@@ -188,21 +144,14 @@
       </div>
     </section>
 
-    <section class="business-vertical" id="footwear">
-      <div class="container business-vertical-grid reverse reveal-right">
-        <div class="business-vertical-visual">
-          <div class="business-visual-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
-              <line x1="4" y1="22" x2="4" y2="15"></line>
-            </svg>
-          </div>
-        </div>
-        <div>
+    <section class="business-vertical business-vertical--green" id="footwear">
+      <div class="business-vertical-panel reverse reveal-right">
+        <div class="business-vertical-content">
+          <p class="business-vertical-num">02</p>
           <span class="business-vertical-label">Footwear</span>
           <h2>AI-примерка для обуви</h2>
           <p class="business-vertical-lead">
-            Виртуальная примерочная для обувных магазинов - от кроссовок до классической пары.
+            Виртуальная примерочная для обувных магазинов — от кроссовок до классической пары.
           </p>
           <div class="business-vertical-body">
             <p>
@@ -221,11 +170,19 @@
           </ul>
           <a href="pricing.html" class="btn-primary">Подключить магазин</a>
         </div>
+        <div class="business-vertical-visual">
+          <div class="business-visual-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="business-vertical" id="eyewear">
-      <div class="container business-vertical-grid reveal-left">
+      <div class="business-vertical-panel reveal-left">
         <div class="business-vertical-visual">
           <div class="business-visual-icon">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -237,11 +194,12 @@
             </svg>
           </div>
         </div>
-        <div>
+        <div class="business-vertical-content">
+          <p class="business-vertical-num">03</p>
           <span class="business-vertical-label">Optics</span>
           <h2>AI-примерка для очков</h2>
           <p class="business-vertical-lead">
-            Оптические салоны и онлайн-магазины очков - примерка оправ на лице клиента за секунды.
+            Оптические салоны и онлайн-магазины очков — примерка оправ на лице клиента за секунды.
           </p>
           <div class="business-vertical-body">
             <p>
@@ -255,7 +213,7 @@
             <li>Разметка изображений товара в админ-панели</li>
             <li>Каталог с фильтрами и карточками как на основной витрине</li>
             <li>Fit-score и сравнение нескольких моделей</li>
-            <li>Widget SDK - встраивание на сайт салона</li>
+            <li>Widget SDK — встраивание на сайт салона</li>
             <li>Своя БД и API, Origanima только для генерации</li>
           </ul>
           <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Запросить демо</a>
@@ -264,75 +222,104 @@
     </section>
 
     <section class="business-platform" id="platform">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">Платформа</p>
-          <h2 class="section-title">Что получает бизнес</h2>
-          <p class="section-desc">
-            Каждый магазин - отдельный продукт со своей базой и фронтом. Origanima обеспечивает
+      <div class="business-platform-panel reveal">
+        <div class="business-platform-head">
+          <p class="business-platform-num">04</p>
+          <h2>Что получает бизнес</h2>
+          <p>
+            Каждый магазин — отдельный продукт со своей базой и фронтом. Origanima обеспечивает
             AI-ядро, пайплайны и виджет.
           </p>
         </div>
         <div class="business-platform-grid">
-          <article class="business-platform-card reveal">
+          <article class="business-platform-card">
             <h3>White-label витрина</h3>
-            <p>Собственный домен, логотип, цвета и блоки конструктора - hero, каталог, медиа. Покупатель не видит Origanima, только ваш бренд.</p>
+            <p>Собственный домен, логотип, цвета и блоки конструктора — hero, каталог, медиа. Покупатель не видит Origanima, только ваш бренд.</p>
           </article>
-          <article class="business-platform-card reveal">
+          <article class="business-platform-card">
             <h3>AI-пайплайн под категорию</h3>
             <p>Отдельный Node Flow для одежды, обуви или очков. Настройка промптов, product object и brand kit в SuperAdmin.</p>
           </article>
-          <article class="business-platform-card reveal">
+          <article class="business-platform-card">
             <h3>Widget SDK</h3>
-            <p><code>&lt;origanima-widget&gt;</code> - одна строка на сайт, если не нужна полная витрина. Shadow DOM, API-ключ, кастомные цвета.</p>
+            <p><code>&lt;origanima-widget&gt;</code> — одна строка на сайт, если не нужна полная витрина. Shadow DOM, API-ключ, кастомные цвета.</p>
           </article>
-          <article class="business-platform-card reveal">
+          <article class="business-platform-card">
             <h3>Админ-панель</h3>
             <p>Товары, фото, разметка, настройки примерки, импорт каталога, OTP-авторизация покупателей.</p>
           </article>
-          <article class="business-platform-card reveal">
+          <article class="business-platform-card">
             <h3>Fit Score</h3>
-            <p>Оценка посадки и сравнение «до / после» - покупатель понимает, насколько товар ему подходит.</p>
+            <p>Оценка посадки и сравнение «до / после» — покупатель понимает, насколько товар ему подходит.</p>
           </article>
-          <article class="business-platform-card reveal">
+          <article class="business-platform-card">
             <h3>Изолированный деплой</h3>
-            <p>Docker, своя PostgreSQL, загрузки на сервере клиента. Origanima - только HTTPS к API генерации.</p>
+            <p>Docker, своя PostgreSQL, загрузки на сервере клиента. Origanima — только HTTPS к API генерации.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section features-cta">
-      <div class="container">
-        <div class="cta-box reveal-scale">
-          <h2>Запустите AI-примерку в своём магазине</h2>
-          <p>Одежда, обувь или очки - подберём пайплайн и поможем с интеграцией.</p>
-          <div class="cta-actions">
-            <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Связаться с нами</a>
-            <a href="pricing.html" class="btn-secondary">Смотреть тарифы</a>
-          </div>
+    <section class="business-cta">
+      <div class="bp-cta reveal-scale">
+        <h2 class="bp-cta-title">Запустите AI-примерку <em>в своём магазине</em></h2>
+        <p class="bp-cta-sub">Одежда, обувь или очки — подберём пайплайн и поможем с интеграцией.</p>
+        <div class="hero-actions">
+          <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Связаться с нами</a>
+          <a href="pricing.html" class="btn-secondary">Смотреть тарифы</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <img src="assets/logo.svg" alt="" class="brand-logo" data-logo-dark="assets/logo.svg"
-          data-logo-light="assets/logo-black.svg">
-        <span class="footer-copy">© 2026 Origanima AI</span>
+<footer class="site-footer--green">
+    <div class="ftg-card">
+
+      <!-- Scrolling background words -->
+      <div class="ftg-words" aria-hidden="true">
+        <div class="ftg-wr ftg-wr--fwd">
+          <div class="ftg-wr-inner"><span>СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;СОЗДАВАЙ&nbsp;&nbsp;·&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="ftg-wr ftg-wr--rev">
+          <div class="ftg-wr-inner"><span>С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;С&nbsp;НАМИ&nbsp;&nbsp;·&nbsp;&nbsp;</span></div>
+        </div>
+        <div class="ftg-wr ftg-wr--fwd">
+          <div class="ftg-wr-inner"><span>РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;</span><span>РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;РАСТИ&nbsp;&nbsp;·&nbsp;&nbsp;</span></div>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="index.html">Главная</a>
-        <a href="features.html">Возможности</a>
-        <a href="business.html">Для бизнеса</a>
-        <a href="pricing.html">Цены</a>
-        <a href="https://app.origanima.com/login" data-app-link="/login">Войти</a>
+
+      <!-- Diagonal ticker strips -->
+            <div class="ftg-strips" aria-hidden="true">
+        <div class="ftg-strip ftg-strip--a">
+          <div class="ftg-strip-track"><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span></div>
+        </div>
+        <div class="ftg-strip ftg-strip--b ftg-strip--rev">
+          <div class="ftg-strip-track"><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span><span>origanima</span><span class="ftg-sep"> · </span><span class="ftg-tag">AI для бизнеса</span><span class="ftg-sep"> · </span></div>
+        </div>
       </div>
+
+    </div>
+
+    <!-- Minimal bar below card -->
+    <div class="ftg-bar">
+      <span class="ftg-bar-copy">© 2026 Origanima AI</span>
+
+      <div class="ftg-socials">
+        <a href="https://instagram.com/origanima" class="ftg-soc" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/origanima" class="ftg-soc" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://youtube.com/@origanima" class="ftg-soc" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://wa.me/origanima" class="ftg-soc" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://x.com/origanima" class="ftg-soc" target="_blank" rel="noopener">X</a>
+      </div>
+
+      <span class="ftg-bar-links">
+        <a href="mailto:origanima@gmail.com">origanima@gmail.com</a>
+        <a href="#">Политика</a>
+      </span>
     </div>
   </footer>
 
+  <script src="js/header-glass.js"></script>
   <script src="js/main.js"></script>
 </body>
 

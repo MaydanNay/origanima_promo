@@ -19,7 +19,7 @@
 
   /** Пресеты как в конструкторе / customer-витринах */
   const THEMES = [
-    { id: 'streetwear', name: 'Streetwear', color: '#d6ff3f', style: 'outline', bg: '#000000', radius: 28, glow: '0 0 15px rgba(214,255,63,0.25)' },
+    { id: 'streetwear', name: 'Streetwear', color: '#D6FF3F', style: 'outline', bg: '#000000', radius: 28, glow: '0 0 15px rgba(214,255,63,0.25)' },
     { id: 'luxury', name: 'Luxury', color: '#e6c280', style: 'outline', bg: '#12110f', radius: 28, glow: '0 0 15px rgba(230,194,128,0.2)' },
     { id: 'amani', name: 'Amani', color: '#4a342e', style: 'solid', bg: '#4a342e', radius: 28, glow: '0 8px 30px rgba(0,0,0,0.35)' },
     { id: 'scandi', name: 'Scandi', color: '#5f7464', style: 'outline', bg: '#faf6f0', radius: 28, glow: '0 8px 20px rgba(95,116,100,0.2)' },

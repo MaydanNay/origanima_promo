@@ -7,7 +7,7 @@
 
   function veilColor() {
     const theme = document.documentElement.getAttribute('data-theme');
-    return theme === 'light' ? '#e2e2e2' : '#0f0f10';
+    return theme === 'light' ? '#FFFFFF' : '#0f0f10';
   }
 
   function initPipelineWaterReveal() {

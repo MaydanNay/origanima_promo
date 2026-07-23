@@ -334,6 +334,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    if (window.I18n) window.I18n.apply();
     var initial = getInitialTheme();
     if (!localStorage.getItem(THEME_KEY)) {
       localStorage.setItem(THEME_KEY, initial);

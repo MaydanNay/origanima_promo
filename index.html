@@ -10,7 +10,13 @@
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/header-glass.css">
+  <link rel="stylesheet" href="css/index-light.css">
+  <link rel="stylesheet" href="css/subpages-theme.css">
   <link rel="stylesheet" href="css/sdk-integration.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <script>
     (function () {
       const THEME_KEY = 'theme';
@@ -18,6 +24,20 @@
       const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
       const theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+    })();
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var q = params.get('lang');
+      if (q === 'en' || q === 'ru') {
+        try { localStorage.setItem('lang', q); } catch (e) {}
+      }
+      var lang = 'ru';
+      try {
+        var saved = localStorage.getItem('lang');
+        if (saved === 'en' || saved === 'ru') lang = saved;
+        else if (q === 'en' || q === 'ru') lang = q;
+      } catch (e) {}
+      document.documentElement.setAttribute('lang', lang);
     })();
   </script>
 </head>
@@ -40,7 +60,7 @@
     </nav>
 
     <div class="header-right">
-      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему" style="display:none">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Переключить тему">
         <div class="theme-slider-track">
           <svg class="theme-icon-moon track-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
@@ -141,28 +161,33 @@
     <!-- Sticky wrapper gives scroll-space for the shrink animation -->
     <div class="hero-scroll-wrap">
     <section class="hero hero-collage">
+      <div class="hero-collage-stage">
 
       <!-- Left: 3 cards, diagonal scatter (large → medium → small, moving right+down) -->
       <figure class="hcard hcard-char hcard--tilt-r" aria-hidden="true">
-        <span class="hcard-label">Character Concept</span>
+        <span class="hcard-label" data-i18n="hero.label.char">Концепт персонажа</span>
         <img src="assets/gen_435b3e96-4dfb-4027-a4ea-b3dc22c7b58d.png" alt="">
       </figure>
       <figure class="hcard hcard-banner hcard--tilt-r" aria-hidden="true">
-        <span class="hcard-label">Video AI</span>
+        <span class="hcard-label" data-i18n="hero.label.video">AI-видео</span>
         <img src="assets/cover_1e6cacbb-071d-45e8-8f44-47632d47ab56.png" alt="">
       </figure>
       <figure class="hcard hcard-portrait hcard--tilt-r" aria-hidden="true">
-        <span class="hcard-label">Video AI</span>
+        <span class="hcard-label" data-i18n="hero.label.photo">Генерация фото</span>
         <img src="assets/upload_5e996bdc-f974-48f0-b406-d6e110244536.jpg" alt="">
       </figure>
 
-      <!-- Right: 2 cards, tall top + large bottom-right -->
+      <!-- Right: 3 cards — top optic, mid fashion, bottom product -->
+      <figure class="hcard hcard-optic hcard--tilt-l" aria-hidden="true">
+        <span class="hcard-label" data-i18n="hero.label.social">Креатив для соцсетей</span>
+        <img src="assets/cover_a1d17642-cbf2-4d34-ab6a-f98f1cffd142.png" alt="">
+      </figure>
       <figure class="hcard hcard-fashion hcard--tilt-l" aria-hidden="true">
-        <span class="hcard-label">Fashion Design</span>
+        <span class="hcard-label" data-i18n="hero.label.fashion">Модный дизайн</span>
         <img src="assets/gen_ab224f4c-0db8-44f3-9cb5-6418ed5883f7.png" alt="">
       </figure>
       <figure class="hcard hcard-product hcard--tilt-l" aria-hidden="true">
-        <span class="hcard-label">Product Visuals</span>
+        <span class="hcard-label" data-i18n="hero.label.product">Карточка товара</span>
         <img src="assets/cover_f3b8ff68-5b70-4593-8179-f8108923a0a6.png" alt="">
       </figure>
 
@@ -170,8 +195,8 @@
       <div class="hero-center">
         <h1 class="hero-title-collage">
           <span class="htc-label">Десятки готовых AI-шаблонов</span>
-          <span class="htc-en">Бизнесы уже растут<br>с&nbsp;нашими шаблонами</span>
-          <span class="htc-sub">Примерка, видео-ролики, карточки маркетплейсов, дизайны, манга, боты - выбирай готовый шаблон и запускай за часы.</span>
+          <span class="htc-en">Создавай<br class="htc-br"> без границ</span>
+          <span class="htc-sub">Примерка, видео-ролики, карточки маркетплейсов, дизайны, манга, боты —<br class="htc-br"> выбирай готовый шаблон и запускай за часы.</span>
         </h1>
         <div class="hero-actions">
           <a href="https://t.me/origanima" class="btn-primary btn-tg" target="_blank" rel="noopener">
@@ -183,17 +208,123 @@
           <a href="features.html" class="btn-secondary">Смотреть каталог ↓</a>
         </div>
         <div class="hero-social-proof">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" stroke="#d6ff3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            <polyline points="16 7 22 7 22 13" stroke="#d6ff3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="hsp-stats"><span class="hsp-pos">+12% продаж</span> · <span class="hsp-neg">−10% возвратов</span></span>
-          <span class="hsp-divider" aria-hidden="true"></span>
-          <span class="hsp-brand">Actual Optic</span>
+          <span class="hsp-brand-wrap">
+            <span class="hsp-brand">Actual Optic</span>
+          </span>
+          <span class="hsp-stats">
+            <span class="hsp-stat hsp-neg">−10% возвратов</span>
+            <span class="hsp-stat hsp-pos">+12% продаж</span>
+          </span>
+        </div>
+      </div>
+      </div><!-- /.hero-collage-stage -->
+    </section>
+    </div><!-- /.hero-scroll-wrap -->
+
+    <!-- ══ Pain Points Section ══════════════════════════════════ -->
+    <section class="pain-section">
+      <div class="pain-curtain-wrap">
+      <div class="pain-card-wrap">
+
+        <!-- Left: text -->
+        <div class="pain-left">
+          <h2 class="pain-title">Знакомо?</h2>
+          <p class="pain-desc">Каждый день — новый хаос из вкладок,<br>промптов и несохранённых стилей.</p>
+          <ul class="pain-list">
+            <li>6 вкладок на один пост — всё вручную</li>
+            <li>Каждый раз промпт заново</li>
+            <li>Стиль плавает от поста к посту</li>
+          </ul>
+        </div>
+
+        <!-- Right: marquee rows of tools -->
+        <div class="pain-right">
+          <!-- Row 1 -->
+          <div class="pain-marquee">
+            <div class="pain-marquee-track">
+              <span class="pain-pill">Kling AI API</span>
+              <span class="pain-pill">Google Vertex AI API (Veo)</span>
+              <span class="pain-pill">OpenAI API (Sora)</span>
+              <span class="pain-pill">Runway API (Gen-3 Alpha)</span>
+              <span class="pain-pill">Luma AI API (Dream Machine)</span>
+              <span class="pain-pill">Haiper AI API</span>
+              <span class="pain-pill">Stability AI API (SD 3.5 / SDXL)</span>
+              <span class="pain-pill">Kling AI API</span>
+              <span class="pain-pill">Google Vertex AI API (Veo)</span>
+              <span class="pain-pill">OpenAI API (Sora)</span>
+              <span class="pain-pill">Runway API (Gen-3 Alpha)</span>
+              <span class="pain-pill">Luma AI API (Dream Machine)</span>
+              <span class="pain-pill">Haiper AI API</span>
+              <span class="pain-pill">Stability AI API (SD 3.5 / SDXL)</span>
+            </div>
+          </div>
+          <!-- Row 2 (reverse) -->
+          <div class="pain-marquee pain-marquee--rev">
+            <div class="pain-marquee-track">
+              <span class="pain-pill">BFL Flux API (Black Forest Labs)</span>
+              <span class="pain-pill">Midjourney API</span>
+              <span class="pain-pill">Leonardo AI API</span>
+              <span class="pain-pill">Photoroom API</span>
+              <span class="pain-pill">Bria AI API</span>
+              <span class="pain-pill">OpenAI API (GPT-4o / o-серии)</span>
+              <span class="pain-pill">Anthropic Claude API (Claude 3.5 / 4.x)</span>
+              <span class="pain-pill">BFL Flux API (Black Forest Labs)</span>
+              <span class="pain-pill">Midjourney API</span>
+              <span class="pain-pill">Leonardo AI API</span>
+              <span class="pain-pill">Photoroom API</span>
+              <span class="pain-pill">Bria AI API</span>
+              <span class="pain-pill">OpenAI API (GPT-4o / o-серии)</span>
+              <span class="pain-pill">Anthropic Claude API (Claude 3.5 / 4.x)</span>
+            </div>
+          </div>
+          <!-- Row 3 -->
+          <div class="pain-marquee">
+            <div class="pain-marquee-track">
+              <span class="pain-pill">Google Gemini API (Pro / Flash)</span>
+              <span class="pain-pill">DeepSeek API (V3 / R1)</span>
+              <span class="pain-pill">Mistral AI API</span>
+              <span class="pain-pill">Cohere API</span>
+              <span class="pain-pill">ElevenLabs API</span>
+              <span class="pain-pill">Suno API / Udio API</span>
+              <span class="pain-pill">Google Gemini API (Pro / Flash)</span>
+              <span class="pain-pill">DeepSeek API (V3 / R1)</span>
+              <span class="pain-pill">Mistral AI API</span>
+              <span class="pain-pill">Cohere API</span>
+              <span class="pain-pill">ElevenLabs API</span>
+              <span class="pain-pill">Suno API / Udio API</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid overlay -->
+        <div class="pain-grid-overlay" aria-hidden="true"></div>
+      </div><!-- /.pain-card-wrap -->
+      </div><!-- /.pain-curtain-wrap -->
+    </section>
+
+    <!-- ══ Solution Section ═════════════════════════════════════ -->
+    <section class="solution-section">
+      <div class="solution-inner container">
+        <h2 class="solution-title">Один раз собрал&nbsp;— <em>работает всегда.</em></h2>
+        <div class="solution-grid">
+          <div class="solution-card" data-n="01">
+            <p class="solution-num">01/ <em>Собери</em></p>
+            <p class="solution-card-head">Перетащи ноды на холст.</p>
+            <p class="solution-card-body">Промпт, фото, бренд-кит, генерация&nbsp;— соединил проводами, получил конвейер.</p>
+          </div>
+          <div class="solution-card" data-n="02">
+            <p class="solution-num">02/ <em>Настрой</em></p>
+            <p class="solution-card-head">Закрепи свой стиль.</p>
+            <p class="solution-card-body">Цвета, формат, тон. Конвейер помнит твой бренд&nbsp;— стиль больше не плавает.</p>
+          </div>
+          <div class="solution-card solution-card--active" data-n="03">
+            <p class="solution-num">03/ <em>Используй</em></p>
+            <p class="solution-card-head">Жми Run.</p>
+            <p class="solution-card-body">30 секунд от идеи до результата. Бесконечно, без новой настройки.</p>
+          </div>
         </div>
       </div>
     </section>
-    </div><!-- /.hero-scroll-wrap -->
 
     <!-- ══ Sticky pin wrap: choose stays pinned while ZR slides over it ══ -->
     <div class="choose-pin">
@@ -235,19 +366,6 @@
           <div class="choose-card" data-cat="retail">
             <div class="cc-wrap">
               <div class="cc-base-inner">
-                <span class="cc-title">Примерка<br>обуви</span>
-                <img class="cc-img" src="assets/components/примерка обуви.png" alt="">
-              </div>
-              <div class="cc-right">
-                <p class="cce-head">Примерка → на свой сайт</p>
-                <p class="cce-desc">LaScarpa настроили и встроили на сайт за день</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="choose-card" data-cat="retail">
-            <div class="cc-wrap">
-              <div class="cc-base-inner">
                 <span class="cc-title">Примерка<br>очков</span>
                 <img class="cc-img" src="assets/components/примерка очков.png" alt="">
               </div>
@@ -274,11 +392,11 @@
           <div class="choose-card" data-cat="content">
             <div class="cc-wrap">
               <div class="cc-base-inner">
-                <span class="cc-title">Видео для<br>TikTok&nbsp;/ Reels</span>
-                <img class="cc-img cc-img--sm" src="assets/components/создание видео.png" alt="">
+                <span class="cc-title">Креативы для<br>соцсетей</span>
+                <img class="cc-img cc-img--sm cc-img--up" src="assets/components/создание видео.png" alt="">
               </div>
               <div class="cc-right">
-                <p class="cce-head">Видео-шаблон → в Reels</p>
+                <p class="cce-head">Креатив → в соцсети</p>
                 <p class="cce-desc">бренд загружает товар — получает 10 роликов разных форматов</p>
               </div>
             </div>
@@ -313,38 +431,12 @@
           <div class="choose-card" data-cat="content">
             <div class="cc-wrap">
               <div class="cc-base-inner">
-                <span class="cc-title">Telegram&#8209;Боты</span>
-                <img class="cc-img" src="assets/components/телеграм боты.png" alt="">
-              </div>
-              <div class="cc-right">
-                <p class="cce-head">Бот → в Telegram</p>
-                <p class="cce-desc">настрой раз — бот генерирует контент для клиентов 24/7</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="choose-card" data-cat="content">
-            <div class="cc-wrap">
-              <div class="cc-base-inner">
                 <span class="cc-title">AI&#8209;Аниме&nbsp;/<br>Манга</span>
                 <img class="cc-img" src="assets/components/манга.png" alt="">
               </div>
               <div class="cc-right">
                 <p class="cce-head">Манга → обложка оживает</p>
                 <p class="cce-desc">издательство анимирует обложку — читатели делятся в сторис</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="choose-card" data-cat="content">
-            <div class="cc-wrap">
-              <div class="cc-base-inner">
-                <span class="cc-title">2D&nbsp;–&nbsp;3D<br>Объекты</span>
-                <img class="cc-img" src="assets/components/3д.png" alt="">
-              </div>
-              <div class="cc-right">
-                <p class="cce-head">2D → 3D сцена</p>
-                <p class="cce-desc">фото продукта превращается в объёмную 3D-визуализацию</p>
               </div>
             </div>
           </div>
@@ -426,84 +518,96 @@
       <div class="zr-nodes" id="zrNodes" aria-hidden="true">
         <div class="zrn-gi">
 
-          <!-- SVG connection lines — viewBox 1100×380 -->
-          <svg class="zrn-svg" viewBox="0 0 1100 380" preserveAspectRatio="none">
-            <!-- Промт → Генерация -->
-            <path class="zrn-line" d="M 195,95 C 245,95 245,118 290,118"/>
-            <!-- Изображение → Генерация -->
-            <path class="zrn-line" d="M 195,328 C 245,328 245,178 290,178"/>
-            <!-- Brand Kit → Генерация (bottom) -->
-            <path class="zrn-line" d="M 402,278 C 402,260 402,246 402,232"/>
-            <!-- Генерация → Import -->
-            <path class="zrn-line" d="M 515,130 C 570,130 570,198 625,198"/>
-            <!-- Dots -->
-            <circle class="zrn-dot" cx="195" cy="95"  r="5.5"/>
-            <circle class="zrn-dot" cx="290" cy="118" r="5.5"/>
-            <circle class="zrn-dot" cx="195" cy="328" r="5.5"/>
-            <circle class="zrn-dot" cx="290" cy="178" r="5.5"/>
-            <circle class="zrn-dot" cx="402" cy="278" r="5.5"/>
-            <circle class="zrn-dot" cx="402" cy="232" r="5.5"/>
-            <circle class="zrn-dot" cx="515" cy="130" r="5.5"/>
-            <circle class="zrn-dot" cx="625" cy="198" r="5.5"/>
+          <svg class="zrn-svg" viewBox="0 0 1240 520" preserveAspectRatio="none" aria-hidden="true">
+            <g class="zrn-wire" data-from="ref" data-to="master" data-fy="0.38" data-ty="0.28" data-color="blue">
+              <path class="zrn-line zrn-line--blue"/>
+              <circle class="zrn-dot zrn-dot--blue" r="4" data-end="from"/>
+              <circle class="zrn-dot zrn-dot--blue" r="4" data-end="to"/>
+            </g>
+            <g class="zrn-wire" data-from="ref" data-to="result" data-fy="0.65" data-ty="0.18" data-color="blue">
+              <path class="zrn-line zrn-line--blue"/>
+              <circle class="zrn-dot zrn-dot--blue" r="4" data-end="from"/>
+              <circle class="zrn-dot zrn-dot--blue" r="4" data-end="to"/>
+            </g>
+            <g class="zrn-wire" data-from="photo" data-to="text" data-fy="0.5" data-ty="0.5" data-color="blue">
+              <path class="zrn-line zrn-line--blue"/>
+              <circle class="zrn-dot zrn-dot--blue" r="4" data-end="from"/>
+              <circle class="zrn-dot zrn-dot--blue" r="4" data-end="to"/>
+            </g>
+            <g class="zrn-wire" data-from="text" data-to="result" data-fy="0.5" data-ty="0.34" data-color="green">
+              <path class="zrn-line zrn-line--green"/>
+              <circle class="zrn-dot zrn-dot--green" r="4" data-end="from"/>
+              <circle class="zrn-dot zrn-dot--green" r="4" data-end="to"/>
+            </g>
+            <g class="zrn-wire" data-from="master" data-to="result" data-fy="0.42" data-ty="0.5" data-color="green">
+              <path class="zrn-line zrn-line--green"/>
+              <circle class="zrn-dot zrn-dot--green" r="4" data-end="from"/>
+              <circle class="zrn-dot zrn-dot--green" r="4" data-end="to"/>
+            </g>
+            <g class="zrn-wire" data-from="brand" data-to="result" data-fy="0.5" data-ty="0.78" data-color="red">
+              <path class="zrn-line zrn-line--red"/>
+              <circle class="zrn-dot zrn-dot--red" r="4" data-end="from"/>
+              <circle class="zrn-dot zrn-dot--red" r="4" data-end="to"/>
+            </g>
           </svg>
 
-          <!-- Промт -->
-          <div class="zrn-wrap" style="left:0;top:30px;">
-            <p class="zrn-lbl">Промт</p>
-            <div class="zrn-node zrn-prompt" style="width:193px;">
-              <p class="zrn-ptext">Опишите задачу или&nbsp;@ для ссылки на другую ноду</p>
-            </div>
-          </div>
-
-          <!-- Генерация -->
-          <div class="zrn-wrap" style="left:290px;top:0;">
-            <p class="zrn-lbl"><strong>ГЕНЕРАЦИЯ</strong>&nbsp;&nbsp;IMAGE</p>
-            <div class="zrn-node zrn-gennode" style="width:225px;height:212px;">
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                <path d="M13 2L4.5 13H12L11 22l8.5-11H12L13 2z" fill="#c8ff00"/>
-              </svg>
-              <p class="zrn-gen-lbl">READY FOR GENERATION</p>
-            </div>
-          </div>
-
-          <!-- Изображение -->
-          <div class="zrn-wrap" style="left:0;top:270px;">
-            <p class="zrn-lbl">Изображение</p>
-            <div class="zrn-node zrn-prompt" style="width:193px;min-height:80px;">
-              <div class="zrn-imgup">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 15V3m0 0-4 4m4-4 4 4"/><rect x="3" y="15" width="18" height="6" rx="2"/></svg>
-                <span>Загрузить файл</span>
+          <!-- РЕФ -->
+          <div class="zrn-wrap" data-node="ref" style="left:48px;top:150px;">
+            <p class="zrn-lbl"><span>IMAGE</span> <strong>РЕФ</strong></p>
+            <div class="zrn-card zrn-card--ref">
+              <div class="zrn-ref4">
+                <img class="zrn-ref4-cell" src="assets/components/drinkit/реф_1.png" alt="">
+                <img class="zrn-ref4-cell" src="assets/components/drinkit/реф_2.png" alt="">
+                <img class="zrn-ref4-cell" src="assets/components/drinkit/реф_3.png" alt="">
               </div>
+            </div>
+          </div>
+
+          <!-- ФОТО -->
+          <div class="zrn-wrap" data-node="photo" style="left:300px;top:52px;">
+            <p class="zrn-lbl"><span>IMAGE</span> <strong>ФОТО</strong></p>
+            <div class="zrn-card zrn-card--photo">
+              <img class="zrn-photo-img" src="assets/components/drinkit/фото.png" alt="Drinkit product">
+            </div>
+          </div>
+
+          <!-- ТЕКСТ -->
+          <div class="zrn-wrap" data-node="text" style="left:580px;top:48px;">
+            <p class="zrn-lbl"><span>TEXT</span> <strong>ТЕКСТ</strong></p>
+            <div class="zrn-card zrn-card--text">
+              <p class="zrn-copy-line">PREMIUM</p>
+              <p class="zrn-copy-brand">Drinkit</p>
+              <p class="zrn-copy-line">Fresh · Natural · Cold</p>
+            </div>
+          </div>
+
+          <!-- МАСТЕР -->
+          <div class="zrn-wrap" data-node="master" style="left:460px;top:248px;">
+            <p class="zrn-lbl"><span>TEXT</span> <strong>МАСТЕР</strong></p>
+            <div class="zrn-card zrn-card--text zrn-card--master">
+              <p><strong>MASTER PROMPT</strong></p>
+              <p>Create a premium commercial advertising poster inspired by the overall design language, composition and lighting of the @РЕФ set. Use the product from @ФОТО as the hero. Keep citrus freshness, stone pedestal, mint leaves.</p>
             </div>
           </div>
 
           <!-- Brand Kit -->
-          <div class="zrn-wrap" style="left:290px;top:258px;">
-            <p class="zrn-lbl">Brand Kit</p>
-            <div class="zrn-node zrn-brandnode" style="width:225px;height:88px;">
-              <div class="zrn-swatches">
-                <span class="zrn-sw" style="background:#9A5555;" title="#9A5555"></span>
-                <span class="zrn-sw" style="background:#455945;" title="#455945"></span>
-                <span class="zrn-sw" style="background:#3a5f8a;" title="#3a5f8a"></span>
-                <span class="zrn-sw" style="background:#d4a853;" title="#d4a853"></span>
-              </div>
+          <div class="zrn-wrap" data-node="brand" style="left:720px;top:400px;">
+            <p class="zrn-lbl"><span>BRAND</span> <strong>KIT</strong></p>
+            <div class="zrn-card zrn-card--brand">
+              <img src="assets/logo.svg" alt="Origanima AI">
             </div>
           </div>
 
-          <!-- Import (output) -->
-          <div class="zrn-wrap" style="left:625px;top:48px;">
-            <p class="zrn-lbl">Import</p>
-            <div class="zrn-node zrn-outnode" style="width:475px;height:280px;">
-              <span class="zrn-expand">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                  <path d="M10 2h4v4M14 2 9 7M6 14H2v-4M2 14l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </span>
+          <!-- РЕЗУЛЬТАТ -->
+          <div class="zrn-wrap" data-node="result" style="left:960px;top:78px;">
+            <p class="zrn-lbl"><span>IMAGE</span> <strong>РЕЗУЛЬТАТ</strong></p>
+            <div class="zrn-card zrn-card--result">
+              <img class="zrn-result-img" src="assets/components/drinkit/результат.png" alt="Drinkit poster">
             </div>
           </div>
 
-        </div><!-- /.zrn-gi -->
-      </div><!-- /.zr-nodes -->
+        </div>
+      </div>
     </section><!-- /.zr-nodes-section -->
     <!-- ══ Portfolio Section ════════════════════════════════════ -->
     <section class="porto-section">
@@ -548,44 +652,14 @@
     <div class="priziv-wrap" id="prizivWrap">
       <div class="priziv-sticky" id="prizivSticky">
 
-        <!-- BACKDROP: pricing cards revealed when panes split -->
+        <!-- BACKDROP: revealed when panes split -->
         <div class="priziv-backdrop">
-          <div class="pc-wrap">
-            <p class="pc-eyebrow">ТАРИФЫ</p>
-            <div class="pc-row">
-
-              <div class="pc-card pc-card--1">
-                <p class="pc-name">Free</p>
-                <p class="pc-price">0 <span class="pc-cur">₸</span></p>
-                <p class="pc-period">навсегда</p>
-                <ul class="pc-list"><li>5 генераций / мес</li><li>2 шаблона</li><li>Базовые ноды</li></ul>
-                <a href="#" class="pc-cta">Начать</a>
-              </div>
-
-              <div class="pc-card pc-card--2">
-                <p class="pc-name">Creator</p>
-                <p class="pc-price">4 990 <span class="pc-cur">₸</span></p>
-                <p class="pc-period">в месяц</p>
-                <ul class="pc-list"><li>200 генераций / мес</li><li>Все шаблоны</li><li>Brand Kit × 3</li></ul>
-                <a href="#" class="pc-cta">Попробовать</a>
-              </div>
-
-              <div class="pc-card pc-card--3">
-                <p class="pc-name">Pro</p>
-                <p class="pc-price">14 990 <span class="pc-cur">₸</span></p>
-                <p class="pc-period">в месяц</p>
-                <ul class="pc-list"><li>1 000 генераций / мес</li><li>API доступ</li><li>Brand Kit ∞</li></ul>
-                <a href="#" class="pc-cta">Выбрать Pro</a>
-              </div>
-
-              <div class="pc-card pc-card--4">
-                <p class="pc-name">Бизнес</p>
-                <p class="pc-price">49 900+ <span class="pc-cur">₸</span></p>
-                <p class="pc-period">в месяц</p>
-                <ul class="pc-list"><li>Безлимит генераций</li><li>Белый лейбл</li><li>Менеджер + SLA</li></ul>
-                <a href="#" class="pc-cta">Написать нам</a>
-              </div>
-
+          <div class="pc-cta-block">
+            <h2 class="pc-cta-title">Собери свой первый конвейер <em>бесплатно.</em></h2>
+            <p class="pc-cta-sub">50 генераций в месяц, без карты. Освоишься за 10 минут.</p>
+            <div class="hero-actions">
+              <a href="https://app.origanima.com/register" class="btn-primary" data-app-link="/register">Начать бесплатно</a>
+              <a href="pricing.html" class="btn-secondary">Посмотреть тарифы</a>
             </div>
           </div>
         </div>
@@ -628,30 +702,50 @@
           <!-- Right: accordion -->
           <div class="faq-list">
 
-            <details class="faq-item">
-              <summary class="faq-q">Нужны ли нам разработчики?</summary>
-              <p class="faq-a">Нет. Все шаблоны настраиваются без кода — через визуальный редактор нод. Для API-интеграции достаточно одного разработчика на несколько часов.</p>
-            </details>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Нужны ли нам разработчики?</button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">Нет. Все шаблоны настраиваются без кода — через визуальный редактор нод. Для API-интеграции достаточно одного разработчика на несколько часов.</p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary class="faq-q">Сколько времени занимает подключение?</summary>
-              <p class="faq-a">Стандартный шаблон — от нескольких часов. Кастомный пайплайн под конкретную нишу — 1–3 рабочих дня.</p>
-            </details>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Сколько времени занимает подключение?</button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">Стандартный шаблон — от нескольких часов. Кастомный пайплайн под конкретную нишу — 1–3 рабочих дня.</p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary class="faq-q">Можно встроить в существующий сайт?</summary>
-              <p class="faq-a">Да. Origanima предоставляет виджет и REST API. Встраивается на любую платформу: Tilda, Shopify, Bitrix, кастомный фронтенд.</p>
-            </details>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Можно встроить в существующий сайт?</button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">Да. Origanima предоставляет виджет и REST API. Встраивается на любую платформу: Tilda, Shopify, Bitrix, кастомный фронтенд.</p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary class="faq-q">Что входит в API-доступ?</summary>
-              <p class="faq-a">Полный доступ к запуску нод, управлению шаблонами, загрузке медиа и получению результатов через webhooks.</p>
-            </details>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Что входит в API-доступ?</button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">Полный доступ к запуску нод, управлению шаблонами, загрузке медиа и получению результатов через webhooks.</p>
+                </div>
+              </div>
+            </div>
 
-            <details class="faq-item">
-              <summary class="faq-q">Есть ли шаблоны под мою нишу?</summary>
-              <p class="faq-a">Напишите нам в Telegram — подберём готовый шаблон или соберём под вашу задачу за 1–2 дня.</p>
-            </details>
+            <div class="faq-item">
+              <button class="faq-q" type="button" aria-expanded="false">Есть ли шаблоны под мою нишу?</button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a">Напишите нам в Telegram — подберём готовый шаблон или соберём под вашу задачу за 1–2 дня.</p>
+                </div>
+              </div>
+            </div>
 
           </div>
         </div>
@@ -712,6 +806,9 @@
   <script src="js/pipeline-water-reveal.js"></script>
   <script src="js/widget-demo.js"></script>
   <script src="js/sdk-integration.js"></script>
+  <script src="js/zrn-drag.js"></script>
+  <script src="js/header-glass.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
   <script>
     /* ── Choose-section: sync widths + directions ────────────── */
@@ -761,6 +858,93 @@
 
     window.addEventListener('resize', syncCards);
 
+    /* ── Choose cards: click/tap to open detail (esp. mobile) ── */
+    (function () {
+      const row = document.querySelector('.choose-row');
+      if (!row) return;
+
+      row.querySelectorAll('.choose-card').forEach(card => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+
+        const toggle = () => {
+          const open = card.classList.contains('is-open');
+          row.querySelectorAll('.choose-card.is-open').forEach(c => {
+            if (c !== card) c.classList.remove('is-open');
+          });
+          card.classList.toggle('is-open', !open);
+          syncCards();
+        };
+
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggle();
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      });
+
+      document.addEventListener('click', () => {
+        row.querySelectorAll('.choose-card.is-open').forEach(c => c.classList.remove('is-open'));
+      });
+    })();
+
+    /* ── FAQ curtain accordion ───────────────────────── */
+    (function () {
+      const items = document.querySelectorAll('.faq-item');
+      items.forEach(item => {
+        const btn = item.querySelector('.faq-q');
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.contains('is-open');
+          /* close others */
+          items.forEach(other => {
+            if (other !== item) {
+              other.classList.remove('is-open');
+              const ob = other.querySelector('.faq-q');
+              if (ob) ob.setAttribute('aria-expanded', 'false');
+            }
+          });
+          item.classList.toggle('is-open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+    })();
+
+    /* ── Solution section scroll reveal ──────────────── */
+    (function () {
+      const section = document.querySelector('.solution-section');
+      if (!section) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            section.classList.add('is-inview');
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      obs.observe(section);
+    })();
+
+    /* ── Pain curtain reveal ─────────────────────────── */
+    (function () {
+      const curtain = document.querySelector('.pain-curtain-wrap');
+      if (!curtain) return;
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            setTimeout(() => curtain.classList.add('is-revealed'), 120);
+            obs.disconnect();
+          }
+        });
+      }, { threshold: 0.15 });
+      obs.observe(curtain);
+    })();
+
     /* ── Choose-section filter ───────────────────────── */
     (function () {
       const filters = document.querySelectorAll('.choose-filter');
@@ -786,11 +970,26 @@
 
     /* ── Hero pin + exit animation ───────────────────────────── */
     (function () {
+      /* Disable scroll animation on mobile — layout handles it with CSS */
+      if (window.innerWidth <= 768) {
+        /* Reset any inline styles the animation might have set */
+        const h = document.querySelector('.hero.hero-collage');
+        if (h) {
+          h.style.transform = '';
+          h.style.opacity = '';
+          h.style.borderRadius = '';
+          const st = h.querySelector('.hero-collage-stage');
+          if (st) { st.style.transform = ''; st.style.borderRadius = ''; }
+        }
+        return;
+      }
+
       const wrap   = document.querySelector('.hero-scroll-wrap');
       const hero   = document.querySelector('.hero.hero-collage');
+      const stage  = hero && hero.querySelector('.hero-collage-stage');
       const center = hero && hero.querySelector('.hero-center');
       const hcards = hero ? [...hero.querySelectorAll('.hcard')] : [];
-      if (!wrap || !hero) return;
+      if (!wrap || !hero || !stage) return;
 
       /* ── Helpers ─────────────────────────────────────────────── */
       const clamp  = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
@@ -864,10 +1063,18 @@
         const vh = window.innerHeight;
         const p  = clamp(window.scrollY / vh, 0, 1);
 
-        /* 1. Hero container shrinks + corners round (p 0 → 0.7) */
+        hero.classList.toggle('is-scrolling', p > 0.02);
+        hero.classList.toggle('hero-scrolling', p > 0.02);
+
+        /* 1. Hero stage shrinks + corners round (p 0 → 0.7) — not on .hero (breaks header blur) */
         const pS = smooth(range(p, 0, 0.70));
-        hero.style.transform    = `scale(${1 - pS * 0.16})`;
-        hero.style.borderRadius = `${pS * 24}px`;
+        if (pS > 0.001) {
+          stage.style.transform    = `scale(${1 - pS * 0.16})`;
+          stage.style.borderRadius = `${pS * 24}px`;
+        } else {
+          stage.style.transform    = '';
+          stage.style.borderRadius = '';
+        }
 
         /* 2. Cards fly out with stagger + arc (smoothstep — zero-derivative start) */
         const vw = window.innerWidth;
@@ -888,7 +1095,7 @@
           const tx    = (nx + px * eased) * dist;
           const ty    = (ny + py * eased) * dist;
           const rot   = nx * eased * 12;
-          const op    = clamp(1 - eased * 2.0, 0, 1);
+          const op    = clamp(1 - eased * 3.2, 0, 1);
 
           /* prepend fly-translate to the card's original CSS transform */
           const base = (baseTx && baseTx !== 'none') ? baseTx : '';
@@ -1073,11 +1280,18 @@
         /* ── Phase 2: vertical split (p 0.58 → 1.0) ── */
         var p2      = cl((p - 0.58) / 0.42, 0, 1);
         var splitT  = ease(p2);
-        /* fly far enough to fully leave the screen */
-        var splitDX = splitT * vw * 0.65;
-
-        paneL.style.transform = 'translateX(' + (-splitDX) + 'px)';
-        paneR.style.transform = 'translateX(' + ( splitDX) + 'px)';
+        var isMobile = vw <= 768;
+        if (isMobile) {
+          /* On mobile: single pane fades + slides up instead of splitting */
+          paneL.style.transform = 'translateY(' + (-splitT * vh * 0.5) + 'px)';
+          paneL.style.opacity   = 1 - splitT;
+          if (paneR) paneR.style.display = 'none';
+        } else {
+          paneL.style.opacity   = '';
+          var splitDX = splitT * vw * 0.65;
+          paneL.style.transform = 'translateX(' + (-splitDX) + 'px)';
+          paneR.style.transform = 'translateX(' + ( splitDX) + 'px)';
+        }
 
         ptick = false;
       }

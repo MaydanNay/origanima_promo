@@ -35,7 +35,7 @@
 }
 
 .sdk-header .accent {
-  color: #ccff00;
+  color: var(--accent);
   text-shadow: 0 0 20px rgba(204, 255, 0, 0.3);
 }
 
@@ -109,7 +109,7 @@
 
 .terminal-body .tag { color: #8892b0; }
 .terminal-body .attr { color: #a8b2d1; }
-.terminal-body .val { color: #ccff00; }
+.terminal-body .val { color: var(--accent); }
 .terminal-body .comment { color: #6272a4; }
 
 .param-hover {
@@ -171,7 +171,6 @@
   width: 320px;
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 20px;
   padding: 1.5rem;
@@ -236,7 +235,7 @@
   margin-top: 1.5rem;
   padding: 14px;
   border-radius: 10px;
-  background: #ccff00;
+  background: var(--accent);
   color: #000;
   font-family: inherit;
   font-weight: 500;
